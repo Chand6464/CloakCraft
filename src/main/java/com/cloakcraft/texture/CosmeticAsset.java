@@ -29,6 +29,9 @@ public final class CosmeticAsset {
     private final int[] frameDurationsMs;
     private final int totalDurationMs;
     private final List<String> tags;
+    private final boolean hasNativeCape;
+    private final boolean hasNativeElytra;
+    private final float elytraPreviewU;
     @Nullable
     private final String errorMessage;
 
@@ -47,6 +50,9 @@ public final class CosmeticAsset {
         List<ClientAsset.ResourceTexture> frameAssets,
         int[] frameDurationsMs,
         List<String> tags,
+        boolean hasNativeCape,
+        boolean hasNativeElytra,
+        float elytraPreviewU,
         @Nullable String errorMessage
     ) {
         this.id = id;
@@ -68,6 +74,9 @@ public final class CosmeticAsset {
         }
         this.totalDurationMs = Math.max(20, sum);
         this.tags = tags == null ? Collections.emptyList() : List.copyOf(tags);
+        this.hasNativeCape = hasNativeCape;
+        this.hasNativeElytra = hasNativeElytra;
+        this.elytraPreviewU = elytraPreviewU;
         this.errorMessage = errorMessage;
     }
 
@@ -93,6 +102,9 @@ public final class CosmeticAsset {
             Collections.emptyList(),
             new int[0],
             Collections.emptyList(),
+            false,
+            false,
+            36.0F,
             errorMessage
         );
     }
@@ -169,6 +181,27 @@ public final class CosmeticAsset {
 
     public List<String> tags() {
         return this.tags;
+    }
+
+    public boolean hasNativeCape() {
+        return this.hasNativeCape;
+    }
+
+    public boolean hasNativeElytra() {
+        return this.hasNativeElytra;
+    }
+
+    public boolean isCombinedSheet() {
+        return this.hasNativeCape && this.hasNativeElytra;
+    }
+
+    /**
+     * Preferred U origin (in normalized 64x32 space) for rendering the elytra wing face
+     * in 2D thumbnails: {@code 36.0F} for official Mojang cape sheets (south/+Z outer wing)
+     * or {@code 24.0F} when only the north/-Z face contains pixels.
+     */
+    public float elytraPreviewU() {
+        return this.elytraPreviewU;
     }
 
     public String resolutionBadge() {

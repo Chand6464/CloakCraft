@@ -64,10 +64,11 @@
 
   "screen.cloakcraft.empty.capes": "No custom capes uploaded yet.",
   "screen.cloakcraft.empty.elytras": "No custom elytras uploaded yet.",
-  "screen.cloakcraft.empty.hint": "Click '+ Upload PNG / GIF' above or drag & drop files directly onto this window.",
+  "screen.cloakcraft.empty.hint": "Upload or drag & drop full 64×32 official Minecraft cape+elytra PNGs directly — no cropping needed.",
   "screen.cloakcraft.drop.overlay": "Drop PNG or GIF files to import into %s",
 
   "screen.cloakcraft.toast.imported": "Imported %s (%dx%d%s)",
+  "screen.cloakcraft.toast.imported_both": "Imported %s (%dx%d%s) — Cape & Elytra both equipped!",
   "screen.cloakcraft.toast.imported_batch": "Imported %d file(s) into %s",
   "screen.cloakcraft.toast.deleted": "Deleted %s",
   "screen.cloakcraft.toast.reloaded": "Reloaded %d texture(s)",

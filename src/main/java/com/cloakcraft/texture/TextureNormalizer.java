@@ -104,6 +104,10 @@ public final class TextureNormalizer {
                 validateFrameBudget(w, frameH, rawFrameCount);
 
                 List<NativeImage> rawFrames = new ArrayList<>(rawFrameCount);
+                boolean anyCape = false;
+                boolean anyNativeElytra = false;
+                long totalSouth = 0;
+                long totalNorth = 0;
                 try {
                     for (int f = 0; f < rawFrameCount; f++) {
                         NativeImage frame = new NativeImage(w, frameH, false);
@@ -113,12 +117,19 @@ public final class TextureNormalizer {
                                 frame.setPixel(x, y, source.getPixel(x, yOffset + y));
                             }
                         }
-                        if (populateEmptyElytra) {
+                        UvScan scan = inspectUvRegions(frame);
+                        if (scan.hasCape) anyCape = true;
+                        if (scan.hasElytra) anyNativeElytra = true;
+                        totalSouth += scan.elytraSouthPixels;
+                        totalNorth += scan.elytraNorthPixels;
+
+                        if (populateEmptyElytra && !scan.hasElytra && scan.hasCape) {
                             autoPopulateElytraUvIfEmpty(frame);
                         }
                         rawFrames.add(frame);
                     }
-                    return applyMcmetaOrdering(rawFrames, mcmetaJson, defaultFrameTimeMs, w, frameH);
+                    float previewU = chooseElytraPreviewU(anyNativeElytra, totalSouth, totalNorth);
+                    return applyMcmetaOrdering(rawFrames, mcmetaJson, defaultFrameTimeMs, w, frameH, anyCape, anyNativeElytra, previewU);
                 } catch (Throwable t) {
                     for (NativeImage img : rawFrames) {
                         img.close();
@@ -134,15 +145,20 @@ public final class TextureNormalizer {
             NativeImage normalized = normalizeSingleFrame(source, autoPadLegacy);
             try {
                 validateFrameBudget(normalized.getWidth(), normalized.getHeight(), 1);
-                if (populateEmptyElytra) {
+                UvScan scan = inspectUvRegions(normalized);
+                if (populateEmptyElytra && !scan.hasElytra && scan.hasCape) {
                     autoPopulateElytraUvIfEmpty(normalized);
                 }
+                float previewU = chooseElytraPreviewU(scan.hasElytra, scan.elytraSouthPixels, scan.elytraNorthPixels);
                 return new DecodedFrames(
                     List.of(normalized),
                     new int[]{defaultFrameTimeMs},
                     normalized.getWidth(),
                     normalized.getHeight(),
-                    "PNG"
+                    "PNG",
+                    scan.hasCape,
+                    scan.hasElytra,
+                    previewU
                 );
             } catch (Throwable t) {
                 normalized.close();
@@ -159,14 +175,17 @@ public final class TextureNormalizer {
         @Nullable String mcmetaJson,
         int defaultFrameTimeMs,
         int frameW,
-        int frameH
+        int frameH,
+        boolean hasNativeCape,
+        boolean hasNativeElytra,
+        float elytraPreviewU
     ) {
         int rawCount = rawFrames.size();
         int fallbackMs = Math.max(20, defaultFrameTimeMs);
         if (mcmetaJson == null || mcmetaJson.isBlank()) {
             int[] durations = new int[rawCount];
             Arrays.fill(durations, fallbackMs);
-            return new DecodedFrames(rawFrames, durations, frameW, frameH, "STRIP");
+            return new DecodedFrames(rawFrames, durations, frameW, frameH, "STRIP", hasNativeCape, hasNativeElytra, elytraPreviewU);
         }
         try {
             JsonObject root = JsonParser.parseString(mcmetaJson).getAsJsonObject();
@@ -176,7 +195,7 @@ public final class TextureNormalizer {
             if (anim == null) {
                 int[] durations = new int[rawCount];
                 Arrays.fill(durations, fallbackMs);
-                return new DecodedFrames(rawFrames, durations, frameW, frameH, "STRIP");
+                return new DecodedFrames(rawFrames, durations, frameW, frameH, "STRIP", hasNativeCape, hasNativeElytra, elytraPreviewU);
             }
             int baseTicks = anim.has("frametime") ? Math.max(1, anim.get("frametime").getAsInt()) : Math.max(1, fallbackMs / 50);
             int baseMs = Math.max(20, baseTicks * 50);
@@ -184,7 +203,7 @@ public final class TextureNormalizer {
             if (!anim.has("frames") || !anim.get("frames").isJsonArray()) {
                 int[] durations = new int[rawCount];
                 Arrays.fill(durations, baseMs);
-                return new DecodedFrames(rawFrames, durations, frameW, frameH, "STRIP");
+                return new DecodedFrames(rawFrames, durations, frameW, frameH, "STRIP", hasNativeCape, hasNativeElytra, elytraPreviewU);
             }
 
             JsonArray frameSeq = anim.getAsJsonArray("frames");
@@ -217,14 +236,14 @@ public final class TextureNormalizer {
                 for (int i = 0; i < times.size(); i++) {
                     durations[i] = times.get(i);
                 }
-                return new DecodedFrames(ordered, durations, frameW, frameH, "STRIP");
+                return new DecodedFrames(ordered, durations, frameW, frameH, "STRIP", hasNativeCape, hasNativeElytra, elytraPreviewU);
             }
         } catch (Exception ignored) {
             // Fall back to sequential frames with default timing if .mcmeta is malformed
         }
         int[] durations = new int[rawCount];
         Arrays.fill(durations, fallbackMs);
-        return new DecodedFrames(rawFrames, durations, frameW, frameH, "STRIP");
+        return new DecodedFrames(rawFrames, durations, frameW, frameH, "STRIP", hasNativeCape, hasNativeElytra, elytraPreviewU);
     }
 
     private static DecodedFrames decodeGif(
@@ -270,6 +289,10 @@ public final class TextureNormalizer {
             int finalW = -1;
             int finalH = -1;
             long totalPixels = 0;
+            boolean anyCape = false;
+            boolean anyNativeElytra = false;
+            long totalSouth = 0;
+            long totalNorth = 0;
 
             try {
                 for (int i = 0; i < numFrames; i++) {
@@ -297,7 +320,13 @@ public final class TextureNormalizer {
                             normalized.close();
                             throw new IOException("GIF exceeds memory safety limit");
                         }
-                        if (populateEmptyElytra) {
+                        UvScan scan = inspectUvRegions(normalized);
+                        if (scan.hasCape) anyCape = true;
+                        if (scan.hasElytra) anyNativeElytra = true;
+                        totalSouth += scan.elytraSouthPixels;
+                        totalNorth += scan.elytraNorthPixels;
+
+                        if (populateEmptyElytra && !scan.hasElytra && scan.hasCape) {
                             autoPopulateElytraUvIfEmpty(normalized);
                         }
                         outputFrames.add(normalized);
@@ -320,7 +349,8 @@ public final class TextureNormalizer {
             for (int i = 0; i < durations.size(); i++) {
                 durationArr[i] = durations.get(i);
             }
-            return new DecodedFrames(outputFrames, durationArr, finalW, finalH, "GIF");
+            float previewU = chooseElytraPreviewU(anyNativeElytra, totalSouth, totalNorth);
+            return new DecodedFrames(outputFrames, durationArr, finalW, finalH, "GIF", anyCape, anyNativeElytra, previewU);
         } catch (Throwable t) {
             for (NativeImage img : outputFrames) {
                 img.close();
@@ -409,12 +439,77 @@ public final class TextureNormalizer {
         return padded;
     }
 
+    private record UvScan(boolean hasCape, boolean hasElytra, int elytraSouthPixels, int elytraNorthPixels) {
+    }
+
     /**
-     * Many user-uploaded cape PNGs only draw the cape UV region (0..21, 0..16) and leave
-     * the right-side elytra wing UV area (22..45, 0..21) completely transparent. When that
-     * happens, mirroring the cape onto an elytra would render blank/invisible wings.
-     * This populates the classic rounded Minecraft elytra wing silhouette from the cape face
-     * only if the elytra area is completely empty.
+     * Inspects a normalized {@code 2:1} Minecraft cape/elytra sheet to detect whether the
+     * cape UV area ({@code 0..21, 0..16}) and the elytra wing UV area ({@code 22..45, 0..21})
+     * contain visible pixels, and measures the south (+Z, {@code u=36..45}, official Mojang
+     * outer wing) versus north (-Z, {@code u=24..33}, inner face) pixel counts.
+     */
+    private static UvScan inspectUvRegions(NativeImage frame) {
+        int w = frame.getWidth();
+        int h = frame.getHeight();
+        if (w < 64 || w != h * 2) {
+            return new UvScan(true, false, 0, 0);
+        }
+        float scale = w / 64.0F;
+        int step = Math.max(1, (int) Math.floor(scale));
+
+        int capePixels = countOpaquePixels(frame, 0, 0, Math.round(22 * scale), Math.round(17 * scale), step);
+        int northPixels = countOpaquePixels(frame, Math.round(24 * scale), Math.round(2 * scale), Math.round(34 * scale), Math.round(22 * scale), step);
+        int southPixels = countOpaquePixels(frame, Math.round(36 * scale), Math.round(2 * scale), Math.round(46 * scale), Math.round(22 * scale), step);
+        int allElytraPixels = northPixels + southPixels;
+        if (allElytraPixels == 0) {
+            // Check bevel/edge strips (u=22..23, 34..35, top 24..43)
+            allElytraPixels = countOpaquePixels(frame, Math.round(22 * scale), 0, Math.round(46 * scale), Math.round(22 * scale), step);
+        }
+        // Require a minimal cluster of visible pixels so stray 1-2px JPEG/edge bleed doesn't false-trigger
+        boolean hasCape = capePixels >= 8;
+        boolean hasElytra = allElytraPixels >= 8;
+        return new UvScan(hasCape, hasElytra, southPixels, northPixels);
+    }
+
+    private static int countOpaquePixels(NativeImage frame, int x0, int y0, int x1, int y1, int step) {
+        int w = frame.getWidth();
+        int h = frame.getHeight();
+        int cx0 = Math.max(0, x0);
+        int cy0 = Math.max(0, y0);
+        int cx1 = Math.min(w, x1);
+        int cy1 = Math.min(h, y1);
+        int count = 0;
+        for (int y = cy0; y < cy1; y += step) {
+            for (int x = cx0; x < cx1; x += step) {
+                if (((frame.getPixel(x, y) >>> 24) & 0xFF) > 12) {
+                    count++;
+                }
+            }
+        }
+        return count;
+    }
+
+    private static float chooseElytraPreviewU(boolean hasNativeElytra, long southPixels, long northPixels) {
+        if (!hasNativeElytra) {
+            // Auto-populated cape-only wings place the bright outer face on south (+Z, u=36)
+            return 36.0F;
+        }
+        if (southPixels == 0 && northPixels > 0) {
+            return 24.0F;
+        }
+        if (northPixels == 0 && southPixels > 0) {
+            return 36.0F;
+        }
+        // When both faces exist, prefer official Mojang outer back wing (south / +Z at u=36)
+        return southPixels >= northPixels ? 36.0F : 24.0F;
+    }
+
+    /**
+     * Many cape-only PNGs only draw the cape UV region (0..21, 0..16) and leave the right-side
+     * elytra wing UV area (22..45, 0..21) completely transparent. When that happens, this
+     * populates the classic rounded Minecraft elytra wing silhouette from the cape front face
+     * with the full-brightness outer wing on {@code u=36..45} (south / +Z, the visible side
+     * behind the player) and a softly shaded inner lining on {@code u=24..33} (north / -Z).
      */
     private static void autoPopulateElytraUvIfEmpty(NativeImage frame) {
         int w = frame.getWidth();
@@ -427,18 +522,16 @@ public final class TextureNormalizer {
         int ex1 = Math.min(w, Math.round(46 * scale));
         int ey1 = Math.min(h, Math.round(22 * scale));
 
-        // Sample the elytra region to check if ANY visible pixel already exists
         int step = Math.max(1, (int) Math.floor(scale));
         for (int y = 0; y < ey1; y += step) {
             for (int x = ex0; x < ex1; x += step) {
                 int alpha = (frame.getPixel(x, y) >>> 24) & 0xFF;
-                if (alpha > 8) {
+                if (alpha > 12) {
                     return; // Author already supplied custom elytra UVs — preserve untouched!
                 }
             }
         }
 
-        // Also make sure the cape front face actually has visible pixels before copying
         int fx0 = Math.round(1 * scale);
         int fy0 = Math.round(1 * scale);
         int fw = Math.max(1, Math.round(10 * scale));
@@ -446,7 +539,7 @@ public final class TextureNormalizer {
         boolean capeHasPixels = false;
         for (int y = fy0; y < fy0 + fh && !capeHasPixels; y += step) {
             for (int x = fx0; x < fx0 + fw; x += step) {
-                if (((frame.getPixel(x, y) >>> 24) & 0xFF) > 8) {
+                if (((frame.getPixel(x, y) >>> 24) & 0xFF) > 12) {
                     capeHasPixels = true;
                     break;
                 }
@@ -458,8 +551,9 @@ public final class TextureNormalizer {
 
         int wingW = Math.max(1, Math.round(10 * scale));
         int wingH = Math.max(1, Math.round(20 * scale));
-        int outerX = Math.round(24 * scale);
-        int innerX = Math.round(36 * scale);
+        // Official Mojang ElytraModel: u=36..45 is visible outward (+Z) wing face, u=24..33 is inner (-Z) lining
+        int innerX = Math.round(24 * scale);
+        int outerX = Math.round(36 * scale);
         int wingY = Math.round(2 * scale);
 
         for (int dy = 0; dy < wingH; dy++) {
@@ -472,7 +566,7 @@ public final class TextureNormalizer {
                 }
                 int sx = fx0 + Math.min(fw - 1, (dx * fw) / wingW);
                 int pixel = frame.getPixel(sx, sy);
-                if (((pixel >>> 24) & 0xFF) <= 8) {
+                if (((pixel >>> 24) & 0xFF) <= 12) {
                     continue;
                 }
                 int txOuter = outerX + dx;
@@ -508,7 +602,7 @@ public final class TextureNormalizer {
             int sx = fx0 + Math.min(fw - 1, (dx * fw) / wingW);
             int topCol = darkenArgb(frame.getPixel(sx, fy0), 0.92F);
             for (int ey = 0; ey < edgeThick; ey++) {
-                int tx = outerX + dx;
+                int tx = innerX + dx;
                 if (tx < w && ey < h) frame.setPixel(tx, ey, topCol);
             }
         }

@@ -551,7 +551,22 @@ public final class CloakCraftScreen extends Screen {
         }
 
         if (firstImported != null) {
-            if (target == CosmeticCategory.ELYTRA) {
+            boolean equippedBoth = false;
+            if (firstImported.isCombinedSheet()) {
+                // Official combined Minecraft cape + elytra sheet: extract & equip BOTH automatically!
+                cfg.activeCapeId = firstImported.id();
+                cfg.activeElytraId = firstImported.id();
+                this.previewShowElytra = true;
+                equippedBoth = true;
+                if (this.activeTab == Tab.SETTINGS) {
+                    this.activeTab = Tab.CAPES;
+                }
+            } else if (!firstImported.hasNativeCape() && firstImported.hasNativeElytra()) {
+                // Elytra-only sheet
+                cfg.activeElytraId = firstImported.id();
+                this.activeTab = Tab.ELYTRAS;
+                this.previewShowElytra = true;
+            } else if (target == CosmeticCategory.ELYTRA) {
                 cfg.activeElytraId = firstImported.id();
                 this.activeTab = Tab.ELYTRAS;
                 this.previewShowElytra = true;
@@ -567,13 +582,16 @@ public final class CloakCraftScreen extends Screen {
                 String tag = firstImported.isAnimated()
                     ? " " + firstImported.sourceFormat() + " " + firstImported.frameCount() + "f"
                     : (firstImported.isHd() ? " HD" : "");
+                String toastKey = equippedBoth
+                    ? "screen.cloakcraft.toast.imported_both"
+                    : "screen.cloakcraft.toast.imported";
                 showToast(Component.translatable(
-                    "screen.cloakcraft.toast.imported",
+                    toastKey,
                     firstImported.displayName(),
                     firstImported.frameWidth(),
                     firstImported.frameHeight(),
                     tag
-                ).getString(), COL_CAPE_BADGE);
+                ).getString(), equippedBoth ? COL_ACCENT : COL_CAPE_BADGE);
             } else {
                 String bucket = target == CosmeticCategory.ELYTRA ? "My Elytras" : "My Capes";
                 showToast(Component.translatable(
@@ -745,6 +763,7 @@ public final class CloakCraftScreen extends Screen {
             if (asset.isValid()) {
                 Identifier texId = manager.resolveThumbnailFrame(asset);
                 if (texId != null) {
+                    float wingU = asset.elytraPreviewU();
                     if (category == CosmeticCategory.ELYTRA) {
                         int wingH = Math.max(24, thumbAreaH - 4);
                         int wingW = Math.max(12, Math.round(wingH * (10.0F / 20.0F)));
@@ -754,8 +773,28 @@ public final class CloakCraftScreen extends Screen {
                         }
                         int startX = cx + (m.cardW - (wingW * 2 + 3)) / 2;
                         int startY = thumbTop + (thumbAreaH - wingH) / 2;
-                        graphics.blit(RenderPipelines.GUI_TEXTURED, texId, startX, startY, 24.0F, 2.0F, wingW, wingH, 10, 20, 64, 32);
-                        graphics.blit(RenderPipelines.GUI_TEXTURED, texId, startX + wingW + 3, startY, 24.0F, 2.0F, wingW, wingH, 10, 20, 64, 32);
+                        graphics.blit(RenderPipelines.GUI_TEXTURED, texId, startX, startY, wingU, 2.0F, wingW, wingH, 10, 20, 64, 32);
+                        graphics.blit(RenderPipelines.GUI_TEXTURED, texId, startX + wingW + 3, startY, wingU, 2.0F, wingW, wingH, 10, 20, 64, 32);
+                    } else if (asset.isCombinedSheet() && thumbAreaW >= 62) {
+                        // Combined official cape+elytra PNG: show Cape + extracted Elytra wing side-by-side!
+                        int capeH = Math.max(26, thumbAreaH - 4);
+                        int capeW = Math.max(16, Math.round(capeH * (10.0F / 16.0F)));
+                        int miniWingH = Math.max(22, Math.round(capeH * 0.92F));
+                        int miniWingW = Math.max(11, Math.round(miniWingH * (10.0F / 20.0F)));
+                        int pairGap = 4;
+                        if (capeW + pairGap + miniWingW > thumbAreaW) {
+                            float fit = (float) (thumbAreaW - pairGap) / (float) (capeW + miniWingW);
+                            capeW = Math.max(14, Math.round(capeW * fit));
+                            capeH = Math.round(capeW * 1.6F);
+                            miniWingW = Math.max(10, Math.round(miniWingW * fit));
+                            miniWingH = Math.round(miniWingW * 2.0F);
+                        }
+                        int pairX = cx + (m.cardW - (capeW + pairGap + miniWingW)) / 2;
+                        int capeY = thumbTop + (thumbAreaH - capeH) / 2;
+                        int wingY = thumbTop + (thumbAreaH - miniWingH) / 2;
+                        graphics.fill(pairX - 1, capeY - 1, pairX + capeW + 1, capeY + capeH + 1, 0x55000000);
+                        graphics.blit(RenderPipelines.GUI_TEXTURED, texId, pairX, capeY, 1.0F, 1.0F, capeW, capeH, 10, 16, 64, 32);
+                        graphics.blit(RenderPipelines.GUI_TEXTURED, texId, pairX + capeW + pairGap, wingY, wingU, 2.0F, miniWingW, miniWingH, 10, 20, 64, 32);
                     } else {
                         int capeH = Math.max(26, thumbAreaH - 4);
                         int capeW = Math.max(16, Math.round(capeH * (10.0F / 16.0F)));
@@ -804,8 +843,10 @@ public final class CloakCraftScreen extends Screen {
                 );
             }
 
-            // Hover quick-action strip for Cape / Elytra / Both on valid Cape & Library cards
-            if (isHovered && asset.isValid() && category != CosmeticCategory.ELYTRA && m.cardW >= 84) {
+            // Hover quick-action strip for Cape / Wing / Both on valid Cape, Library, and combined Elytra cards
+            boolean showQuickStrip = isHovered && asset.isValid() && m.cardW >= 84
+                && (category != CosmeticCategory.ELYTRA || asset.isCombinedSheet());
+            if (showQuickStrip) {
                 int stripY = cy + m.cardH - 36;
                 int stripH = 13;
                 int segW = (m.cardW - 10) / 3;
@@ -833,9 +874,12 @@ public final class CloakCraftScreen extends Screen {
             } else if (isActiveElytra) {
                 graphics.drawCenteredString(this.font, "● ACTIVE WING", cx + m.cardW / 2, badgeY, COL_ELYTRA_BADGE);
             } else if (asset.isBundled()) {
-                graphics.drawCenteredString(this.font, "LIBRARY", cx + m.cardW / 2, badgeY, COL_TEXT_DIM);
+                graphics.drawCenteredString(this.font, "LIBRARY • BOTH", cx + m.cardW / 2, badgeY, COL_TEXT_DIM);
             } else if (!asset.isValid()) {
                 graphics.drawCenteredString(this.font, "CHECK FILE", cx + m.cardW / 2, badgeY, COL_DANGER);
+            } else if (asset.isCombinedSheet()) {
+                String sub = (category != asset.category()) ? "FROM SHEET" : "CAPE + WING";
+                graphics.drawCenteredString(this.font, sub, cx + m.cardW / 2, badgeY, COL_TEXT_MUTED);
             } else {
                 graphics.drawCenteredString(this.font, asset.isHd() ? "HD READY" : "CUSTOM", cx + m.cardW / 2, badgeY, COL_TEXT_DIM);
             }
@@ -874,11 +918,11 @@ public final class CloakCraftScreen extends Screen {
             title = Component.translatable("screen.cloakcraft.empty.capes").getString();
         }
 
-        graphics.drawCenteredString(this.font, title, cx, by + 18, COL_TEXT_PRIMARY);
-        String hint1 = "Click '+ Upload PNG/GIF' in the top bar";
-        String hint2 = "or drag & drop .png / .gif files straight onto this window.";
-        graphics.drawCenteredString(this.font, this.font.plainSubstrByWidth(hint1, boxW - 14), cx, by + 35, COL_TEXT_MUTED);
-        graphics.drawCenteredString(this.font, this.font.plainSubstrByWidth(hint2, boxW - 14), cx, by + 47, COL_ACCENT);
+        graphics.drawCenteredString(this.font, title, cx, by + 16, COL_TEXT_PRIMARY);
+        String hint1 = "Upload or drag & drop .png / .gif files onto this window.";
+        String hint2 = "Full 64×32 Minecraft cape+elytra PNGs load BOTH — no cropping!";
+        graphics.drawCenteredString(this.font, this.font.plainSubstrByWidth(hint1, boxW - 14), cx, by + 33, COL_TEXT_MUTED);
+        graphics.drawCenteredString(this.font, this.font.plainSubstrByWidth(hint2, boxW - 14), cx, by + 46, COL_ACCENT);
     }
 
     private void renderPreviewDock(GuiGraphics graphics, int mouseX, int mouseY) {
@@ -1016,7 +1060,7 @@ public final class CloakCraftScreen extends Screen {
         if (event.button() == GLFW.GLFW_MOUSE_BUTTON_LEFT
             && this.activeTab != Tab.SETTINGS
             && isInside(mx, my, this.gridX, this.gridY, this.gridW, this.gridH)) {
-            if (handleGridClick(mx, my)) {
+            if (handleGridClick(mx, my, doubleClick)) {
                 return true;
             }
         }
@@ -1024,7 +1068,7 @@ public final class CloakCraftScreen extends Screen {
         return super.mouseClicked(event, doubleClick);
     }
 
-    private boolean handleGridClick(double mx, double my) {
+    private boolean handleGridClick(double mx, double my, boolean doubleClick) {
         CosmeticCategory category = this.activeTab.category;
         if (category == null) {
             return false;
@@ -1082,8 +1126,8 @@ public final class CloakCraftScreen extends Screen {
                 return true;
             }
 
-            // Check Cape / Wing / Both quick-action strip on Cape & Library cards
-            if (category != CosmeticCategory.ELYTRA && m.cardW >= 84) {
+            // Check Cape / Wing / Both quick-action strip on Cape, Library, and combined Elytra cards
+            if ((category != CosmeticCategory.ELYTRA || asset.isCombinedSheet()) && m.cardW >= 84) {
                 int stripY = cy + m.cardH - 36;
                 int stripH = 13;
                 int segW = (m.cardW - 10) / 3;
@@ -1102,7 +1146,7 @@ public final class CloakCraftScreen extends Screen {
                                 cfg.activeCapeId = asset.id();
                                 cfg.activeElytraId = asset.id();
                                 this.previewShowElytra = true;
-                                showToast("Equipped on cape & elytra: " + asset.displayName(), COL_ACCENT);
+                                showToast("Equipped cape & elytra: " + asset.displayName(), COL_ACCENT);
                             }
                             cfg.save();
                             rebuildWidgetsForTab();
@@ -1112,7 +1156,18 @@ public final class CloakCraftScreen extends Screen {
                 }
             }
 
-            // Standard card click: toggle equip into the active tab's primary slot
+            // Double-click any combined sheet (or cape/library asset) to equip BOTH Cape & Elytra together
+            if (doubleClick && (asset.isCombinedSheet() || category != CosmeticCategory.ELYTRA)) {
+                cfg.activeCapeId = asset.id();
+                cfg.activeElytraId = asset.id();
+                this.previewShowElytra = true;
+                showToast("Equipped cape & elytra: " + asset.displayName(), COL_ACCENT);
+                cfg.save();
+                rebuildWidgetsForTab();
+                return true;
+            }
+
+            // Standard card click: smart matched-set switching on Capes/Library, independent wing pick on Elytras
             if (category == CosmeticCategory.ELYTRA) {
                 if (asset.id().equals(cfg.activeElytraId)) {
                     cfg.activeElytraId = null;
@@ -1121,10 +1176,20 @@ public final class CloakCraftScreen extends Screen {
                     this.previewShowElytra = true;
                 }
             } else {
+                boolean wasMatchedSet = cfg.activeElytraId == null
+                    || (cfg.activeCapeId != null && cfg.activeCapeId.equals(cfg.activeElytraId));
                 if (asset.id().equals(cfg.activeCapeId)) {
+                    if (asset.id().equals(cfg.activeElytraId)) {
+                        cfg.activeElytraId = null;
+                    }
                     cfg.activeCapeId = null;
                 } else {
                     cfg.activeCapeId = asset.id();
+                    if (asset.isCombinedSheet() && wasMatchedSet) {
+                        cfg.activeElytraId = asset.id();
+                        this.previewShowElytra = true;
+                        showToast("Equipped cape & elytra: " + asset.displayName(), COL_ACCENT);
+                    }
                 }
             }
             cfg.save();

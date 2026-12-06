@@ -135,7 +135,16 @@ public final class CosmeticTextureManager {
         CloakCraftConfig cfg = CloakCraftClient.config();
         List<CosmeticAsset> list = new ArrayList<>();
         for (CosmeticAsset asset : this.assetsById.values()) {
-            if (asset.category() != category) {
+            boolean matchesBucket = asset.category() == category
+                || (category == CosmeticCategory.ELYTRA
+                    && asset.category() == CosmeticCategory.CAPE
+                    && asset.isValid()
+                    && asset.hasNativeElytra())
+                || (category == CosmeticCategory.CAPE
+                    && asset.category() == CosmeticCategory.ELYTRA
+                    && asset.isValid()
+                    && asset.hasNativeCape());
+            if (!matchesBucket) {
                 continue;
             }
             if (favoritesOnly && !cfg.isFavorite(asset.id())) {
@@ -508,6 +517,9 @@ public final class CosmeticTextureManager {
             clientAssets,
             decoded.durationsMs(),
             tags,
+            decoded.hasNativeCape(),
+            decoded.hasNativeElytra(),
+            decoded.elytraPreviewU(),
             null
         );
     }
@@ -559,7 +571,13 @@ public final class CosmeticTextureManager {
         if (decoded.frameWidth() > 64 || decoded.frameHeight() > 32) {
             tags.add("hd");
         }
-        if (category == CosmeticCategory.ELYTRA) {
+        if (decoded.isCombinedSheet()) {
+            tags.add("cape");
+            tags.add("elytra");
+            tags.add("combined");
+            tags.add("both");
+            tags.add("sheet");
+        } else if (category == CosmeticCategory.ELYTRA || decoded.hasNativeElytra()) {
             tags.add("elytra");
         } else {
             tags.add("cape");

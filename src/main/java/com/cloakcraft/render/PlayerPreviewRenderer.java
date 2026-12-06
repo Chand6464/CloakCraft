@@ -163,13 +163,17 @@ public final class PlayerPreviewRenderer {
 
         Identifier capeTex = activeCape != null ? manager.resolveThumbnailFrame(activeCape) : null;
         Identifier elytraTex = null;
+        float elytraPreviewU = 36.0F;
         if (showElytra) {
             if (activeElytra != null) {
                 elytraTex = manager.resolveThumbnailFrame(activeElytra);
+                elytraPreviewU = activeElytra.elytraPreviewU();
             } else if (activeCape != null && cfg.mirrorCapeToElytra) {
                 elytraTex = capeTex;
+                elytraPreviewU = activeCape.elytraPreviewU();
             } else {
                 elytraTex = VANILLA_ELYTRA_TEX;
+                elytraPreviewU = 36.0F;
             }
         }
 
@@ -199,16 +203,15 @@ public final class PlayerPreviewRenderer {
         int wingW = Math.max(16, Math.round(wingH * (10.0F / 20.0F) * horizScale));
         int wingSpread = effectiveGliding ? Math.round(wingW * 0.65F) : Math.round(wingW * 0.14F);
 
-        // Draw flanking elytra wings
+        // Draw flanking elytra wings using each sheet's populated wing face (36 for official Mojang sheets)
         if (drawElytra && elytraTex != null) {
-            float wingU = viewingRear ? 24.0F : 36.0F;
             int wy = cy - wingH / 2 + 4;
             int leftX = cx - wingW - wingSpread;
             int rightX = cx + wingSpread;
             graphics.fill(leftX - 1, wy - 1, leftX + wingW + 1, wy + wingH + 1, 0x30000000);
             graphics.fill(rightX - 1, wy - 1, rightX + wingW + 1, wy + wingH + 1, 0x30000000);
-            graphics.blit(RenderPipelines.GUI_TEXTURED, elytraTex, leftX, wy, wingU, 2.0F, wingW, wingH, 10, 20, 64, 32);
-            graphics.blit(RenderPipelines.GUI_TEXTURED, elytraTex, rightX, wy, wingU, 2.0F, wingW, wingH, 10, 20, 64, 32);
+            graphics.blit(RenderPipelines.GUI_TEXTURED, elytraTex, leftX, wy, elytraPreviewU, 2.0F, wingW, wingH, 10, 20, 64, 32);
+            graphics.blit(RenderPipelines.GUI_TEXTURED, elytraTex, rightX, wy, elytraPreviewU, 2.0F, wingW, wingH, 10, 20, 64, 32);
         }
 
         // Draw centered cape layered with subtle drop shadow
