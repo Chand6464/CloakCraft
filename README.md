@@ -2,7 +2,7 @@
 
 **Upload and wear custom static, HD, and animated capes & elytras right inside Minecraft — no website, no account linking, and zero server installation required.**
 
-CloakCraft is a lightweight, **100% client-side** Fabric mod inspired by *MoreCosmetics* and *Better Capes*. It gives you a sleek in-game wardrobe with a live 360° 3D player preview, built-in animated capes, cape-to-elytra mirroring, simultaneous cape + elytra rendering, and automatic support for full official Minecraft cape PNGs with **no cropping needed**.
+CloakCraft is a lightweight, **100% client-side** Fabric mod. It gives you a sleek in-game wardrobe with a live 360° 3D player preview, built-in animated capes, cape-to-elytra mirroring, simultaneous cape + elytra rendering, and automatic support for full official Minecraft cape PNGs with **no cropping needed**.
 
 > **Client-Side Only:** Works in singleplayer and on any multiplayer server (vanilla, Realms, Hypixel, SMPs, etc.). Only you see your custom cosmetics.
 
