@@ -1244,7 +1244,7 @@ public final class CloakCraftScreen extends CloakCraftScreenBase {
     public void onClose() {
         CloakCraftClient.config().save();
         if (this.minecraft != null) {
-            this.minecraft.setScreen(this.parent);
+            PlatformCompat.setScreen(this.minecraft, this.parent);
         }
     }
 

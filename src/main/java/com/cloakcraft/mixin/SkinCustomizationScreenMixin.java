@@ -1,6 +1,7 @@
 package com.cloakcraft.mixin;
 
 import com.cloakcraft.CloakCraftClient;
+import com.cloakcraft.compat.PlatformCompat;
 import com.cloakcraft.gui.CloakCraftScreen;
 import net.minecraft.client.Options;
 import net.minecraft.client.gui.components.Button;
@@ -32,7 +33,7 @@ public abstract class SkinCustomizationScreenMixin extends OptionsSubScreen {
             Component.translatable("screen.cloakcraft.skin_button"),
             btn -> {
                 if (this.minecraft != null) {
-                    this.minecraft.setScreen(new CloakCraftScreen(this));
+                    PlatformCompat.setScreen(this.minecraft, new CloakCraftScreen(this));
                 }
             }
         ).width(310).build();

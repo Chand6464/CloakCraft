@@ -59,8 +59,8 @@ public final class CloakCraftClient implements ClientModInitializer {
             textureManager.ensureInitialized();
         }
         while (openWardrobeKey.consumeClick()) {
-            if (client.screen == null) {
-                client.setScreen(new CloakCraftScreen(null));
+            if (PlatformCompat.currentScreen(client) == null) {
+                PlatformCompat.setScreen(client, new CloakCraftScreen(null));
             }
         }
         while (toggleEnabledKey.consumeClick()) {
