@@ -1,0 +1,77 @@
+{
+  "schemaVersion": 1,
+  "entries": [
+    {
+      "id": "aurora_borealis",
+      "name": "Aurora Borealis",
+      "description": "Shimmering northern lights curtain with teal & violet waves",
+      "texture": "assets/cloakcraft/textures/library/aurora_borealis.png",
+      "frameCount": 12,
+      "frameTimeMs": 110,
+      "tags": ["animated", "aurora", "cyan", "sky", "elytra-ready"]
+    },
+    {
+      "id": "crimson_ember",
+      "name": "Crimson Ember",
+      "description": "Rising molten sparks on obsidian cloth with ember trim",
+      "texture": "assets/cloakcraft/textures/library/crimson_ember.png",
+      "frameCount": 12,
+      "frameTimeMs": 95,
+      "tags": ["animated", "fire", "nether", "red", "elytra-ready"]
+    },
+    {
+      "id": "void_nebula",
+      "name": "Void Nebula",
+      "description": "Swirling End nebula laced with twinkling starlight",
+      "texture": "assets/cloakcraft/textures/library/void_nebula.png",
+      "frameCount": 12,
+      "frameTimeMs": 120,
+      "tags": ["animated", "space", "end", "purple", "elytra-ready"]
+    },
+    {
+      "id": "sakura_drift",
+      "name": "Sakura Drift",
+      "description": "Cherry blossom petals drifting across dusk plum silk",
+      "texture": "assets/cloakcraft/textures/library/sakura_drift.png",
+      "frameCount": 12,
+      "frameTimeMs": 125,
+      "tags": ["animated", "sakura", "pink", "pastel", "elytra-ready"]
+    },
+    {
+      "id": "ocean_pulse",
+      "name": "Ocean Pulse",
+      "description": "Bioluminescent deep-sea currents and rolling wave crests",
+      "texture": "assets/cloakcraft/textures/library/ocean_pulse.png",
+      "frameCount": 12,
+      "frameTimeMs": 105,
+      "tags": ["animated", "water", "blue", "glow", "elytra-ready"]
+    },
+    {
+      "id": "cyber_matrix",
+      "name": "Cyber Matrix",
+      "description": "Cascading neon emerald code rain on carbon weave",
+      "texture": "assets/cloakcraft/textures/library/cyber_matrix.png",
+      "frameCount": 12,
+      "frameTimeMs": 85,
+      "tags": ["animated", "neon", "green", "tech", "elytra-ready"]
+    },
+    {
+      "id": "solar_crown",
+      "name": "Solar Crown",
+      "description": "Regal royal-gold cloak with a sweeping radiant sheen",
+      "texture": "assets/cloakcraft/textures/library/solar_crown.png",
+      "frameCount": 12,
+      "frameTimeMs": 115,
+      "tags": ["animated", "gold", "royal", "crown", "elytra-ready"]
+    },
+    {
+      "id": "frost_shimmer",
+      "name": "Frost Shimmer",
+      "description": "Crystalline glacier cape with a sliding icy glint",
+      "texture": "assets/cloakcraft/textures/library/frost_shimmer.png",
+      "frameCount": 12,
+      "frameTimeMs": 110,
+      "tags": ["animated", "ice", "winter", "white", "elytra-ready"]
+    }
+  ]
+}

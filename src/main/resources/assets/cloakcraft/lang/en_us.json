@@ -1,0 +1,82 @@
+{
+  "key.category.cloakcraft.main": "CloakCraft",
+  "key.cloakcraft.open_menu": "Open Cape & Elytra Wardrobe",
+  "key.cloakcraft.toggle_enabled": "Toggle Custom Capes & Elytras",
+
+  "screen.cloakcraft.title": "CloakCraft Wardrobe",
+  "screen.cloakcraft.skin_button": "Custom Capes & Elytras...",
+
+  "screen.cloakcraft.tab.capes": "My Capes",
+  "screen.cloakcraft.tab.elytras": "My Elytras",
+  "screen.cloakcraft.tab.library": "Animated Library",
+  "screen.cloakcraft.tab.settings": "Settings",
+
+  "screen.cloakcraft.action.upload": "+ Upload PNG / GIF",
+  "screen.cloakcraft.action.open_folder": "Folder",
+  "screen.cloakcraft.action.reload": "Reload",
+  "screen.cloakcraft.action.done": "Done",
+  "screen.cloakcraft.action.clear_cape": "Clear Cape",
+  "screen.cloakcraft.action.clear_elytra": "Clear Elytra",
+  "screen.cloakcraft.action.reset_all": "Reset All to Vanilla",
+  "screen.cloakcraft.action.equip_cape": "Cape",
+  "screen.cloakcraft.action.equip_elytra": "Elytra",
+  "screen.cloakcraft.action.equip_both": "Both",
+  "screen.cloakcraft.action.favorites_only": "Favorites",
+
+  "screen.cloakcraft.search.placeholder": "Search capes, HD, GIF, animated...",
+
+  "screen.cloakcraft.preview.title": "Live 3D Preview",
+  "screen.cloakcraft.preview.drag_hint": "Drag to rotate 360°",
+  "screen.cloakcraft.preview.flip": "Flip",
+  "screen.cloakcraft.preview.elytra_on": "Elytra: ON",
+  "screen.cloakcraft.preview.elytra_off": "Elytra: OFF",
+  "screen.cloakcraft.preview.pose_idle": "Idle",
+  "screen.cloakcraft.preview.pose_glide": "Glide",
+  "screen.cloakcraft.preview.anim_play": "Anim: ON",
+  "screen.cloakcraft.preview.anim_pause": "Anim: OFF",
+  "screen.cloakcraft.preview.title_screen_note": "Offline UV Preview (join a world for full live skin model)",
+
+  "screen.cloakcraft.active.cape": "Cape",
+  "screen.cloakcraft.active.elytra": "Elytra",
+  "screen.cloakcraft.active.none": "Vanilla / None",
+  "screen.cloakcraft.active.mirrored": "Mirrored from Cape",
+
+  "screen.cloakcraft.setting.enabled": "Mod Enabled",
+  "screen.cloakcraft.setting.mirror": "Mirror Cape → Elytra",
+  "screen.cloakcraft.setting.wear_mode": "Wear Mode",
+  "screen.cloakcraft.setting.cape_offset": "Cape Offset (with Elytra)",
+  "screen.cloakcraft.setting.fps": "Animation Speed",
+  "screen.cloakcraft.setting.file_timings": "Use GIF / .mcmeta Frame Delays",
+  "screen.cloakcraft.setting.sync_anim": "Sync Mirrored Elytra Animation",
+  "screen.cloakcraft.setting.smooth_filter": "HD Texture Filtering",
+  "screen.cloakcraft.setting.filter_crisp": "Crisp (Pixel Art)",
+  "screen.cloakcraft.setting.filter_smooth": "Smooth (Linear)",
+  "screen.cloakcraft.setting.skin_button": "Button in Skin Customization",
+  "screen.cloakcraft.setting.legacy_pad": "Auto-Pad Non-2:1 Capes",
+
+  "cloakcraft.wear_mode.together": "Together (Both)",
+  "cloakcraft.wear_mode.hide_elytra_on_ground": "Smart Swap (Glide)",
+  "cloakcraft.wear_mode.vanilla_replace": "Vanilla Replace",
+
+  "cloakcraft.wear_mode.together.desc": "Renders your custom cape and custom elytra simultaneously with clean depth separation.",
+  "cloakcraft.wear_mode.hide_elytra_on_ground.desc": "Displays your cape while walking and reveals your elytra wings the moment you glide.",
+  "cloakcraft.wear_mode.vanilla_replace.desc": "Hides your cape whenever an elytra is equipped, while keeping custom elytra textures.",
+
+  "screen.cloakcraft.empty.capes": "No custom capes uploaded yet.",
+  "screen.cloakcraft.empty.elytras": "No custom elytras uploaded yet.",
+  "screen.cloakcraft.empty.hint": "Click '+ Upload PNG / GIF' above or drag & drop files directly onto this window.",
+  "screen.cloakcraft.drop.overlay": "Drop PNG or GIF files to import into %s",
+
+  "screen.cloakcraft.toast.imported": "Imported %s (%dx%d%s)",
+  "screen.cloakcraft.toast.imported_batch": "Imported %d file(s) into %s",
+  "screen.cloakcraft.toast.deleted": "Deleted %s",
+  "screen.cloakcraft.toast.reloaded": "Reloaded %d texture(s)",
+  "screen.cloakcraft.toast.reset": "Reset cape & elytra selection to vanilla",
+  "screen.cloakcraft.toast.toggled_on": "CloakCraft enabled",
+  "screen.cloakcraft.toast.toggled_off": "CloakCraft disabled (vanilla view)",
+  "screen.cloakcraft.toast.error_format": "Unsupported file: %s (use PNG or GIF)",
+  "screen.cloakcraft.toast.error_import": "Import failed: %s",
+  "screen.cloakcraft.toast.confirm_delete": "Click × again to delete %s",
+
+  "modmenu.descriptionTranslation.cloakcraft": "Upload static & animated custom PNG/GIF capes and elytras with a live 3D wardrobe menu, built-in animated library, and simultaneous cape + elytra wear."
+}

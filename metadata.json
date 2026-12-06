@@ -1,0 +1,6 @@
+{
+  "name": "CloakCraft (Fabric 1.21.11 Mod)",
+  "description": "Client-side Minecraft 1.21.11 Fabric mod (Loader 0.20.1, Official Mojang mappings) for custom static & animated cape and elytra textures with live 3D wardrobe menu and simultaneous rendering.",
+  "requestFramePermissions": [],
+  "majorCapabilities": []
+}
