@@ -1,0 +1,126 @@
+plugins {
+    id 'net.fabricmc.fabric-loom'
+    id 'maven-publish'
+}
+
+def selectedTarget = (findProperty('target') ?: '26.3').toString()
+def targetPropsFile = file("versions/${selectedTarget}.properties")
+if (!targetPropsFile.exists()) {
+    throw new GradleException("Unknown build target '${selectedTarget}'. Expected one of: 1.21.11, 26.1, 26.2, 26.3")
+}
+def targetProps = new Properties()
+targetPropsFile.withInputStream { targetProps.load(it) }
+
+def mcVersion = targetProps.getProperty('minecraft_version')
+def mcRange = targetProps.getProperty('minecraft_range')
+def loaderVersion = targetProps.getProperty('loader_version')
+def minLoaderVersion = targetProps.getProperty('min_loader_version')
+def fabricVersion = targetProps.getProperty('fabric_version')
+def modmenuVersion = targetProps.getProperty('modmenu_version')
+def modmenuRange = targetProps.getProperty('modmenu_range')
+def javaVer = Integer.parseInt(targetProps.getProperty('java_version'))
+def artifactMcTag = targetProps.getProperty('artifact_mc_tag')
+def compatDirs = targetProps.getProperty('compat_dirs').split(',').collect { it.trim() }.findAll { !it.isEmpty() }
+
+version = "${project.mod_version}+mc${artifactMcTag}"
+group = project.maven_group
+
+base {
+    archivesName = project.archives_base_name
+}
+
+sourceSets {
+    main {
+        compatDirs.each { dir ->
+            java.srcDir("src/compat/${dir}/java")
+        }
+    }
+}
+
+repositories {
+    maven {
+        name = 'TerraformersMC'
+        url = 'https://maven.terraformersmc.com/releases/'
+    }
+    mavenCentral()
+}
+
+loom {
+    mods {
+        "cloakcraft" {
+            sourceSet sourceSets.main
+        }
+    }
+}
+
+dependencies {
+    minecraft "com.mojang:minecraft:${mcVersion}"
+    implementation "net.fabricmc:fabric-loader:${loaderVersion}"
+
+    // Fabric API (key mappings, client tick lifecycle)
+    implementation "net.fabricmc.fabric-api:fabric-api:${fabricVersion}"
+
+    // Optional Mod Menu integration (compile-only so Mod Menu is never required at runtime)
+    compileOnly "com.terraformersmc:modmenu:${modmenuVersion}"
+
+    // Compile-time @Nullable annotations (Minecraft 26.1+ switched from JetBrains to JSpecify)
+    compileOnly "org.jetbrains:annotations:24.1.0"
+}
+
+processResources {
+    def modVer = project.version.toString()
+    inputs.property "version", modVer
+    inputs.property "minecraft_range", mcRange
+    inputs.property "min_loader_version", minLoaderVersion
+    inputs.property "java_version", javaVer
+    inputs.property "modmenu_range", modmenuRange
+
+    filesMatching("fabric.mod.json") {
+        expand(
+            "version": modVer,
+            "minecraft_range": mcRange,
+            "min_loader_version": minLoaderVersion,
+            "java_version": javaVer,
+            "modmenu_range": modmenuRange
+        )
+    }
+
+    filesMatching("cloakcraft.mixins.json") {
+        expand(
+            "java_version": javaVer
+        )
+    }
+}
+
+tasks.withType(JavaCompile).configureEach {
+    it.options.encoding = "UTF-8"
+    it.options.release = javaVer
+}
+
+java {
+    toolchain {
+        languageVersion = JavaLanguageVersion.of(javaVer)
+    }
+    withSourcesJar()
+    sourceCompatibility = JavaVersion.toVersion(javaVer)
+    targetCompatibility = JavaVersion.toVersion(javaVer)
+}
+
+jar {
+    def archiveName = project.base.archivesName.get()
+    inputs.property "archiveName", archiveName
+    from("LICENSE") {
+        rename { "${it}_${archiveName}" }
+    }
+}
+
+publishing {
+    publications {
+        create("mavenJava", MavenPublication) {
+            artifactId = project.archives_base_name
+            from components.java
+        }
+    }
+    repositories {
+    }
+}

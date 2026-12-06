@@ -7,6 +7,17 @@ pluginManagement {
         mavenCentral()
         gradlePluginPortal()
     }
+    plugins {
+        // Obfuscated Minecraft (1.21.11, Gradle 9.2.1, JDK 21)
+        id 'fabric-loom' version '1.14.10'
+        // Unobfuscated Minecraft (26.1, 26.2, 26.3, Gradle 9.8.2, JDK 25)
+        id 'net.fabricmc.fabric-loom' version '1.19.7'
+    }
 }
 
 rootProject.name = 'cloakcraft'
+
+def selectedTarget = providers.gradleProperty('target').orElse('1.21.11').get()
+if (selectedTarget != '1.21.11') {
+    rootProject.buildFileName = 'build-unobf.gradle'
+}

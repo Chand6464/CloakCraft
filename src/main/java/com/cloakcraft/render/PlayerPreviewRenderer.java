@@ -1,15 +1,14 @@
 package com.cloakcraft.render;
 
 import com.cloakcraft.CloakCraftClient;
+import com.cloakcraft.compat.PlatformCompat;
 import com.cloakcraft.config.CloakCraftConfig;
 import com.cloakcraft.config.WearMode;
+import com.cloakcraft.gui.UiCanvas;
 import com.cloakcraft.texture.CosmeticAsset;
 import com.cloakcraft.texture.CosmeticTextureManager;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Font;
-import net.minecraft.client.gui.GuiGraphics;
-import net.minecraft.client.renderer.LightTexture;
-import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.client.renderer.entity.EntityRenderDispatcher;
 import net.minecraft.client.renderer.entity.state.AvatarRenderState;
 import net.minecraft.client.renderer.entity.state.EntityRenderState;
@@ -33,7 +32,7 @@ public final class PlayerPreviewRenderer {
     }
 
     public static void render(
-        GuiGraphics graphics,
+        UiCanvas graphics,
         Font font,
         int x0,
         int y0,
@@ -64,7 +63,7 @@ public final class PlayerPreviewRenderer {
     }
 
     private static void renderLivePlayer3D(
-        GuiGraphics graphics,
+        UiCanvas graphics,
         Minecraft mc,
         int x0,
         int y0,
@@ -90,7 +89,7 @@ public final class PlayerPreviewRenderer {
 
         boolean effectiveGliding = glidingPose && showElytra;
         avatarState.nameTag = null;
-        avatarState.lightCoords = LightTexture.FULL_BRIGHT;
+        avatarState.lightCoords = PlatformCompat.FULL_BRIGHT;
         avatarState.bodyRot = 0.0F;
         avatarState.yRot = 0.0F;
         avatarState.xRot = 0.0F;
@@ -126,7 +125,7 @@ public final class PlayerPreviewRenderer {
             0.0F
         );
 
-        graphics.submitEntityRenderState(
+        graphics.entity(
             avatarState,
             scale,
             translation,
@@ -145,7 +144,7 @@ public final class PlayerPreviewRenderer {
      * animation play/pause, and front/back facing angle.
      */
     private static void renderTitleScreenStage(
-        GuiGraphics graphics,
+        UiCanvas graphics,
         Font font,
         int x0,
         int y0,
@@ -210,8 +209,8 @@ public final class PlayerPreviewRenderer {
             int rightX = cx + wingSpread;
             graphics.fill(leftX - 1, wy - 1, leftX + wingW + 1, wy + wingH + 1, 0x30000000);
             graphics.fill(rightX - 1, wy - 1, rightX + wingW + 1, wy + wingH + 1, 0x30000000);
-            graphics.blit(RenderPipelines.GUI_TEXTURED, elytraTex, leftX, wy, elytraPreviewU, 2.0F, wingW, wingH, 10, 20, 64, 32);
-            graphics.blit(RenderPipelines.GUI_TEXTURED, elytraTex, rightX, wy, elytraPreviewU, 2.0F, wingW, wingH, 10, 20, 64, 32);
+            graphics.blitGui(elytraTex, leftX, wy, elytraPreviewU, 2.0F, wingW, wingH, 10, 20, 64, 32);
+            graphics.blitGui(elytraTex, rightX, wy, elytraPreviewU, 2.0F, wingW, wingH, 10, 20, 64, 32);
         }
 
         // Draw centered cape layered with subtle drop shadow
@@ -220,7 +219,7 @@ public final class PlayerPreviewRenderer {
             int lx = cx - capeW / 2;
             int ly = cy - baseCapeH / 2;
             graphics.fill(lx - 2, ly - 2, lx + capeW + 2, ly + baseCapeH + 2, 0x66000000);
-            graphics.blit(RenderPipelines.GUI_TEXTURED, capeTex, lx, ly, capeU, 1.0F, capeW, baseCapeH, 10, 16, 64, 32);
+            graphics.blitGui(capeTex, lx, ly, capeU, 1.0F, capeW, baseCapeH, 10, 16, 64, 32);
             graphics.fill(lx - 1, ly - 1, lx + capeW + 1, ly, 0x6638BDF8);
             graphics.fill(lx - 1, ly + baseCapeH, lx + capeW + 1, ly + baseCapeH + 1, 0x6638BDF8);
         } else if (!drawElytra) {
@@ -229,7 +228,7 @@ public final class PlayerPreviewRenderer {
             int ly = cy - baseCapeH / 2;
             graphics.fill(lx, ly, lx + baseCapeW, ly + baseCapeH, 0xFF1A2233);
             drawOutline(graphics, lx, ly, baseCapeW, baseCapeH, 0xFF334155);
-            graphics.drawCenteredString(
+            graphics.centeredText(
                 font,
                 Component.translatable("screen.cloakcraft.active.none"),
                 cx,
@@ -242,10 +241,10 @@ public final class PlayerPreviewRenderer {
         Component note = Component.translatable("screen.cloakcraft.preview.title_screen_note");
         int maxTextW = (x1 - x0) - 12;
         String trimmed = font.plainSubstrByWidth(note.getString(), maxTextW);
-        graphics.drawCenteredString(font, trimmed, cx, y1 - 14, 0xFF94A3B8);
+        graphics.centeredText(font, trimmed, cx, y1 - 14, 0xFF94A3B8);
     }
 
-    private static void drawOutline(GuiGraphics g, int x, int y, int w, int h, int color) {
+    private static void drawOutline(UiCanvas g, int x, int y, int w, int h, int color) {
         g.fill(x, y, x + w, y + 1, color);
         g.fill(x, y + h - 1, x + w, y + h, color);
         g.fill(x, y, x + 1, y + h, color);

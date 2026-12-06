@@ -1,13 +1,40 @@
 plugins {
-    id 'fabric-loom' version "${loom_version}"
+    id 'fabric-loom'
     id 'maven-publish'
 }
 
-version = "${project.mod_version}+mc${project.minecraft_version}"
+def selectedTarget = (findProperty('target') ?: '1.21.11').toString()
+def targetPropsFile = file("versions/${selectedTarget}.properties")
+if (!targetPropsFile.exists()) {
+    throw new GradleException("Unknown build target '${selectedTarget}'. Expected one of: 1.21.11, 26.1, 26.2, 26.3")
+}
+def targetProps = new Properties()
+targetPropsFile.withInputStream { targetProps.load(it) }
+
+def mcVersion = targetProps.getProperty('minecraft_version')
+def mcRange = targetProps.getProperty('minecraft_range')
+def loaderVersion = targetProps.getProperty('loader_version')
+def minLoaderVersion = targetProps.getProperty('min_loader_version')
+def fabricVersion = targetProps.getProperty('fabric_version')
+def modmenuVersion = targetProps.getProperty('modmenu_version')
+def modmenuRange = targetProps.getProperty('modmenu_range')
+def javaVer = Integer.parseInt(targetProps.getProperty('java_version'))
+def artifactMcTag = targetProps.getProperty('artifact_mc_tag')
+def compatDirs = targetProps.getProperty('compat_dirs').split(',').collect { it.trim() }.findAll { !it.isEmpty() }
+
+version = "${project.mod_version}+mc${artifactMcTag}"
 group = project.maven_group
 
 base {
     archivesName = project.archives_base_name
+}
+
+sourceSets {
+    main {
+        compatDirs.each { dir ->
+            java.srcDir("src/compat/${dir}/java")
+        }
+    }
 }
 
 repositories {
@@ -27,48 +54,61 @@ loom {
 }
 
 dependencies {
-    minecraft "com.mojang:minecraft:${project.minecraft_version}"
+    minecraft "com.mojang:minecraft:${mcVersion}"
     mappings loom.officialMojangMappings()
-    modImplementation "net.fabricmc:fabric-loader:${project.loader_version}"
+    modImplementation "net.fabricmc:fabric-loader:${loaderVersion}"
 
     // Fabric API (key bindings, client tick lifecycle)
-    modImplementation "net.fabricmc.fabric-api:fabric-api:${project.fabric_version}"
+    modImplementation "net.fabricmc.fabric-api:fabric-api:${fabricVersion}"
 
     // Optional Mod Menu integration (compile-only so Mod Menu is never required at runtime)
-    modCompileOnly "com.terraformersmc:modmenu:${project.modmenu_version}"
+    modCompileOnly "com.terraformersmc:modmenu:${modmenuVersion}"
 }
 
 processResources {
-    inputs.property "version", project.version
-    inputs.property "minecraft_version", project.minecraft_version
-    inputs.property "loader_version", project.loader_version
+    def modVer = project.version.toString()
+    inputs.property "version", modVer
+    inputs.property "minecraft_range", mcRange
+    inputs.property "min_loader_version", minLoaderVersion
+    inputs.property "java_version", javaVer
+    inputs.property "modmenu_range", modmenuRange
 
     filesMatching("fabric.mod.json") {
         expand(
-            "version": project.version,
-            "minecraft_version": project.minecraft_version,
-            "loader_version": project.loader_version
+            "version": modVer,
+            "minecraft_range": mcRange,
+            "min_loader_version": minLoaderVersion,
+            "java_version": javaVer,
+            "modmenu_range": modmenuRange
+        )
+    }
+
+    filesMatching("cloakcraft.mixins.json") {
+        expand(
+            "java_version": javaVer
         )
     }
 }
 
 tasks.withType(JavaCompile).configureEach {
     it.options.encoding = "UTF-8"
-    it.options.release = 21
+    it.options.release = javaVer
 }
 
 java {
     toolchain {
-        languageVersion = JavaLanguageVersion.of(21)
+        languageVersion = JavaLanguageVersion.of(javaVer)
     }
     withSourcesJar()
-    sourceCompatibility = JavaVersion.VERSION_21
-    targetCompatibility = JavaVersion.VERSION_21
+    sourceCompatibility = JavaVersion.toVersion(javaVer)
+    targetCompatibility = JavaVersion.toVersion(javaVer)
 }
 
 jar {
+    def archiveName = project.base.archivesName.get()
+    inputs.property "archiveName", archiveName
     from("LICENSE") {
-        rename { "${it}_${project.base.archivesName.get()}" }
+        rename { "${it}_${archiveName}" }
     }
 }
 

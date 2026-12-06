@@ -3,12 +3,12 @@
   "id": "cloakcraft",
   "version": "${version}",
   "name": "CloakCraft",
-  "description": "Client-side custom static & animated cape and elytra mod with a sleek in-game wardrobe, live 3D player preview, built-in animated library, cape-to-elytra mirroring, and simultaneous cape + elytra rendering.",
+  "description": "Client-side custom static & animated cape and elytra mod with a sleek in-game wardrobe, live 3D player preview, built-in animated library, combined 64x32 sheet auto-detection, cape-to-elytra mirroring, and simultaneous cape + elytra rendering.",
   "authors": [
     "CloakCraft"
   ],
   "contact": {
-    "sources": "https://github.com/example/cloakcraft"
+    "sources": "https://github.com/Chand6464/CloakCraft"
   },
   "license": "MIT",
   "icon": "assets/cloakcraft/icon.png",
@@ -25,12 +25,12 @@
     "cloakcraft.mixins.json"
   ],
   "depends": {
-    "fabricloader": ">=${loader_version}",
-    "minecraft": "~${minecraft_version}",
-    "java": ">=21",
+    "fabricloader": ">=${min_loader_version}",
+    "minecraft": "${minecraft_range}",
+    "java": ">=${java_version}",
     "fabric-api": "*"
   },
   "suggests": {
-    "modmenu": ">=17.0.0"
+    "modmenu": "${modmenu_range}"
   }
 }

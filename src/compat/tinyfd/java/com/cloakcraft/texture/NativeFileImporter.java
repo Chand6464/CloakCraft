@@ -15,7 +15,7 @@ import java.util.function.Consumer;
 
 /**
  * Opens the native OS file picker asynchronously using LWJGL's bundled
- * {@link TinyFileDialogs} so Minecraft's OpenGL render thread never freezes.
+ * {@link TinyFileDialogs} (Minecraft 1.21.11, 26.1, and 26.2) so the render thread never freezes.
  */
 public final class NativeFileImporter {
     private static final AtomicBoolean DIALOG_OPEN = new AtomicBoolean(false);

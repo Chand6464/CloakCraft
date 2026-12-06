@@ -1,81 +1,119 @@
-# CloakCraft — Fabric 1.21.11 Custom Capes & Elytras Mod
+# CloakCraft
 
-A strictly **client-side** Minecraft Java Edition **Fabric mod** for **Minecraft 1.21.11** (**Fabric Loader 0.20.1**, **Official Mojang mappings**). Works on singleplayer worlds and any multiplayer server without server-side installation.
+**Upload and wear custom static, HD, and animated capes & elytras right inside Minecraft — no website, no account linking, and zero server installation required.**
 
-> No website is included — this is a pure Java/Gradle Fabric mod project.
+CloakCraft is a lightweight, **100% client-side** Fabric mod inspired by *MoreCosmetics* and *Better Capes*. It gives you a sleek in-game wardrobe with a live 360° 3D player preview, built-in animated capes, cape-to-elytra mirroring, simultaneous cape + elytra rendering, and automatic support for full official Minecraft cape PNGs with **no cropping needed**.
+
+> **Client-Side Only:** Works in singleplayer and on any multiplayer server (vanilla, Realms, Hypixel, SMPs, etc.). Only you see your custom cosmetics.
+
+---
 
 ## Features
 
-- **Custom Cape & Elytra Upload (`PNG` & `GIF`)**:
-  - Standard `64×32` and HD `2:1` PNG capes and elytras (up to `4096×2048` 4K).
-  - Animated vertical-strip PNGs (standard `width × (width/2 × frames)` format with optional `.mcmeta` frame timing).
-  - Animated GIFs with full disposal-mode frame compositing and native delay timings.
-  - Auto-padding for legacy/OptiFine cape dimensions (`22×17`, `46×22`) and raw `10×16` portrait cape art.
-  - Automatic elytra wing UV generation when an uploaded cape PNG leaves the right-side wing region blank, so mirroring always looks complete.
-- **Built-In MoreCosmetics-Style Animated Library**:
-  - Ships with **8 multi-frame (`64×384`, 12 frames each)** pixel-art animated capes bundled offline inside the mod jar (*Aurora Borealis*, *Crimson Ember*, *Void Nebula*, *Sakura Drift*, *Ocean Pulse*, *Cyber Matrix*, *Solar Crown*, *Frost Shimmer*) — each sculpted with matching cape **and** elytra wing UVs.
-  - Drop additional animated strips or GIFs into `config/cloakcraft/library/` to expand the library offline.
-- **Wear Custom Cape & Custom Elytra Together**:
-  - **Together (Both):** Renders your custom cape and custom elytra simultaneously with a configurable depth offset (`0.000`–`0.150`) to eliminate Z-fighting.
-  - **Smart Swap (Glide):** Shows your cape while walking and reveals your elytra wings the moment you glide.
-  - **Vanilla Replace:** Hides your cape while wearing an elytra while still applying your custom elytra or mirrored cape.
-- **Independent or Mirrored Elytra Textures**:
-  - Equip separate custom textures for your cape and your elytra, or toggle **Mirror Cape → Elytra** (with synchronized animation playback).
-- **Native In-Game Wardrobe & Live 3D Preview**:
-  - Open anytime by pressing **`M`** (remappable in Controls), via **Mod Menu (v17.0.0+)**, or from **Options → Skin Customization → Custom Capes & Elytras...**
-  - Drag to rotate your player **360°**, toggle front/back flip, preview with/without elytra (even without one equipped in survival), preview idle vs. gliding pose, and pause/resume animations.
-  - Upload using the async native OS file picker (`+ Upload PNG/GIF`), **drag & drop** files directly onto the Minecraft window, or click **Folder** to drop files into `config/cloakcraft/`.
+### Zero-Crop Official Minecraft Capes
+- Drop in any full official Minecraft **`64×32`** (or HD **`2:1`**) cape PNG and CloakCraft automatically detects **both** the cape and the elytra wing textures inside the sheet.
+- Automatically equips both together and lists the texture under both **My Capes** and **My Elytras** — no manual cropping required.
 
-## Target Versions
+### Upload Static, HD & Animated Textures
+- **Standard & HD PNGs:** Supports `64×32` and HD `2:1` textures all the way up to **4K (`4096×2048`)**.
+- **Animated PNG Strips:** Supports vertical sprite strips (`width × (width/2 × frames)`) with optional sibling `.png.mcmeta` frame timing files.
+- **Animated GIFs:** Full GIF decoding with native frame delays and proper frame compositing.
+- **Legacy Auto-Padding:** Automatically pads older/OptiFine cape sizes (`22×17`, `46×22`) and raw `10×16` cape art.
+- **Auto Wing UV Fill:** If a custom cape PNG has an empty elytra area, CloakCraft generates matching wing textures so mirroring always looks complete.
+- **Crisp or Smooth Filtering:** Switch between sharp pixel-art (*Nearest*) and smooth HD (*Linear*) filtering anytime.
 
-| Component | Version |
-| :--- | :--- |
-| Minecraft | `1.21.11` |
-| Fabric Loader | `0.20.1` |
-| Fabric API | `0.141.7+1.21.11` |
-| Fabric Loom | `1.14.10` |
-| Mappings | Official Mojang Mappings |
-| Java | `21` |
-| Gradle | `9.2.1` |
-| Mod Menu *(optional)* | `17.0.0` |
+### Wear Custom Cape & Elytra Together
+Choose from three wear modes with an adjustable **Cape Depth Offset** slider (`0.000`–`0.150`) to eliminate Z-fighting:
+- **Together (Both):** Wear your custom cape and custom elytra at the same time.
+- **Smart Swap (Glide):** Show your cape while walking and automatically reveal your elytra wings the moment you glide.
+- **Vanilla Replace:** Classic Minecraft behavior — hides your cape while wearing an elytra while keeping your custom or mirrored elytra texture.
 
-## Building the `.jar`
+### Independent or Mirrored Elytras
+- Equip a completely separate custom PNG/GIF for your elytra, **or** toggle **Mirror Cape → Elytra** to match your wings to your cape (with synchronized animation playback).
 
-### Option A — Local Build (JDK 21 + Gradle 9.2.1)
+### 8 Built-In Animated Library Capes
+Play right out of the box with **8 offline, 12-frame animated capes** (each with matching elytra wing textures):
+- *Aurora Borealis* · *Crimson Ember* · *Void Nebula* · *Sakura Drift*
+- *Ocean Pulse* · *Cyber Matrix* · *Solar Crown* · *Frost Shimmer*
+
+You can also expand the library by dropping your own animated strips or GIFs into `config/cloakcraft/library/`.
+
+### Sleek In-Game Wardrobe & Live 3D Preview
+- **Live 360° 3D Player Preview:** Drag to orbit your character, flip front/back, toggle elytra visibility (even without an elytra equipped in survival), preview idle vs. gliding pose, and pause/resume animations.
+- **Easy Uploads:** Click **`+ Upload PNG/GIF`** for your native OS file picker, **drag & drop** files straight onto the Minecraft window, or click **Folder** to manage files manually.
+- **Organize Fast:** Search bar, favorites (`★ Saved`), quick **Cape / Wing / Both** hover buttons, double-click to equip both, and two-click safe delete.
+
+---
+
+## How to Use
+
+1. Open the wardrobe in any of three ways:
+   - Press **`M`** in-game *(remappable under Controls → CloakCraft)*.
+   - Click the **CloakCraft** config button in **Mod Menu**.
+   - Go to **Options → Skin Customization → Custom Capes & Elytras...**
+2. Click **`+ Upload PNG/GIF`** or **drag & drop** your `.png` / `.gif` file right onto the window.
+3. Click any card to equip it — hover a card for quick **Cape / Wing / Both** buttons, or switch to the **Library** tab for the bundled animated capes.
+4. Open the **Settings** tab to customize wear mode, cape depth offset, animation FPS, mirroring, and texture filtering.
+
+*(Optional: bind a key to **Toggle CloakCraft** in Controls to quickly switch custom cosmetics on or off in-game.)*
+
+---
+
+## Installation & Requirements
+
+1. Install **Fabric Loader** (`0.20.1` recommended).
+2. Download and install **[Fabric API](https://modrinth.com/mod/fabric-api)** *(required)* matching your Minecraft version.
+3. Optionally install **[Mod Menu](https://modrinth.com/mod/modmenu)** for quick title-screen access.
+4. Drop the matching **CloakCraft** `.jar` into your `.minecraft/mods/` folder.
+
+### Supported Minecraft Versions
+
+| Minecraft Version | Mod File | Java Required | Min Fabric Loader |
+| :--- | :--- | :--- | :--- |
+| **1.21.11** | `cloakcraft-1.1.0+mc1.21.11.jar` | Java 21 | `0.18.4+` |
+| **26.1 – 26.1.2** | `cloakcraft-1.1.0+mc26.1.jar` | Java 25 | `0.18.4+` |
+| **26.2** | `cloakcraft-1.1.0+mc26.2.jar` | Java 25 | `0.19.3+` |
+| **26.3** | `cloakcraft-1.1.0+mc26.3.jar` | Java 25 | `0.19.5+` |
+
+---
+
+## FAQ
+
+**Can other players see my cape or elytra on multiplayer servers?**
+No — CloakCraft is strictly client-side so it works privately on every server without requiring server plugins or accounts.
+
+**Where are my uploaded files stored?**
+Everything is saved locally inside your Minecraft folder:
+- `config/cloakcraft/capes/` — Uploaded capes & combined cape+elytra sheets
+- `config/cloakcraft/elytras/` — Uploaded custom elytras
+- `config/cloakcraft/library/` — Extra custom animated library textures
+- `config/cloakcraft/config.json` — Saved settings, wear mode, active selections, and favorites
+
+**Is it compatible with cape physics mods like Wavey Capes?**
+Yes — CloakCraft overrides your local player skin's cape and elytra assets cleanly rather than replacing the whole player renderer.
+
+**Can I customize animation speed for PNG strips?**
+Yes! Either adjust the **Anim Speed** slider in Settings or place a standard `<filename>.png.mcmeta` file beside your strip PNG (CloakCraft copies it automatically on import).
+
+---
+
+<details>
+<summary><strong>Building from Source (Developers)</strong></summary>
+
+Source code is hosted on [GitHub](https://github.com/Chand6464/CloakCraft). Every push to `main` runs a GitHub Actions matrix that builds all four version JARs into the `cloakcraft-all-versions` artifact.
 
 ```bash
+# Minecraft 1.21.11 (JDK 21 + Gradle 9.2.1)
 gradle build
+
+# Minecraft 26.1 – 26.3 (JDK 25 + Gradle 9.8.2)
+gradle -Ptarget=26.1 build
+gradle -Ptarget=26.2 build
+gradle -Ptarget=26.3 build
 ```
 
-*(If you prefer the Gradle wrapper, run `gradle wrapper --gradle-version 9.2.1` once, then `./gradlew build` on Linux/macOS or `gradlew.bat build` on Windows.)*
+</details>
 
-Your compiled mod JAR will be output to:
+---
 
-```
-build/libs/cloakcraft-1.0.0+mc1.21.11.jar
-```
-
-Drop that `.jar` (alongside **Fabric API** for `1.21.11`, and optionally **Mod Menu** `17.0.0`) into your `.minecraft/mods/` folder.
-
-### Option B — Automatic Cloud Build (GitHub Actions)
-
-1. Push this project to a GitHub repository.
-2. Open the **Actions** tab and wait for **Build CloakCraft (Fabric 1.21.11)** to finish (or click **Run workflow**).
-3. Download the **`cloakcraft-fabric-1.21.11`** artifact and place the `.jar` in `.minecraft/mods/`.
-
-### Option C — IntelliJ IDEA
-
-1. Install JDK 21 (e.g. Eclipse Temurin 21).
-2. Open `build.gradle` as a project in IntelliJ IDEA.
-3. Wait for Gradle import to finish, then run the **`build`** task (or **`runClient`** to test straight from the IDE).
-
-## Local Storage Folders (Created Automatically)
-
-- `config/cloakcraft/config.json` — Saved settings, wear mode, active cape/elytra IDs, and favorites
-- `config/cloakcraft/capes/` — Your uploaded static & animated cape `.png` / `.gif` files (plus optional `.png.mcmeta`)
-- `config/cloakcraft/elytras/` — Your uploaded independent elytra `.png` / `.gif` files
-- `config/cloakcraft/library/` — Optional extra user-supplied animated library textures
-
-## License
-
-MIT License — see `LICENSE`.
+**License:** [MIT](LICENSE) · **Source:** [GitHub](https://github.com/Chand6464/CloakCraft)

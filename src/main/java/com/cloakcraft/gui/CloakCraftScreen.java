@@ -1,6 +1,7 @@
 package com.cloakcraft.gui;
 
 import com.cloakcraft.CloakCraftClient;
+import com.cloakcraft.compat.PlatformCompat;
 import com.cloakcraft.config.CloakCraftConfig;
 import com.cloakcraft.render.PlayerPreviewRenderer;
 import com.cloakcraft.texture.CosmeticAsset;
@@ -8,19 +9,16 @@ import com.cloakcraft.texture.CosmeticCategory;
 import com.cloakcraft.texture.CosmeticTextureManager;
 import com.cloakcraft.texture.NativeFileImporter;
 import com.cloakcraft.texture.TextureNormalizer;
-import net.minecraft.client.gui.GuiGraphics;
+import com.mojang.blaze3d.platform.InputConstants;
 import net.minecraft.client.gui.components.AbstractSliderButton;
 import net.minecraft.client.gui.components.Button;
 import net.minecraft.client.gui.components.EditBox;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.client.input.KeyEvent;
 import net.minecraft.client.input.MouseButtonEvent;
-import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
-import net.minecraft.util.Util;
 import org.jetbrains.annotations.Nullable;
-import org.lwjgl.glfw.GLFW;
 
 import java.nio.file.Path;
 import java.util.List;
@@ -32,8 +30,8 @@ import java.util.Locale;
  * an offline animated cape library, live rotatable 3D player preview, cape-to-elytra mirroring,
  * and simultaneous cape + elytra wear configuration.
  */
-public final class CloakCraftScreen extends Screen {
-    // Palette tokens (dark obsidian cosmetic studio, full ARGB alpha required in 1.21.11)
+public final class CloakCraftScreen extends CloakCraftScreenBase {
+    // Palette tokens (dark obsidian cosmetic studio, full ARGB alpha required in 1.21.11+)
     private static final int COL_SCRIM = 0xC80D1017;
     private static final int COL_PANEL = 0xEE161B26;
     private static final int COL_PANEL_DEEP = 0xF211151E;
@@ -185,7 +183,7 @@ public final class CloakCraftScreen extends Screen {
                 CosmeticCategory target = currentImportCategory();
                 Path dir = CosmeticTextureManager.directoryForCategory(target);
                 CloakCraftConfig.ensureDirectories();
-                Util.getPlatform().openPath(dir);
+                PlatformCompat.openFolder(dir);
             }
         ).bounds(rightEdge - reloadW - folderW - 4, btnY, folderW, btnH).build());
 
@@ -621,7 +619,7 @@ public final class CloakCraftScreen extends Screen {
     }
 
     @Override
-    public void render(GuiGraphics graphics, int mouseX, int mouseY, float partialTick) {
+    protected void renderBackdropAndContent(UiCanvas graphics, int mouseX, int mouseY, float partialTick) {
         // Dark obsidian backdrop scrim
         graphics.fill(0, 0, this.width, this.height, COL_SCRIM);
 
@@ -635,13 +633,13 @@ public final class CloakCraftScreen extends Screen {
         graphics.fill(this.shellX + 1, this.shellY + 1, this.shellX + this.shellW - 1, this.shellY + 2, COL_ACCENT);
 
         // Mod icon + brand title
-        graphics.blit(RenderPipelines.GUI_TEXTURED, ICON_TEX, this.shellX + 8, this.shellY + 9, 0.0F, 0.0F, 16, 16, 16, 16);
+        graphics.blitGui(ICON_TEX, this.shellX + 8, this.shellY + 9, 0.0F, 0.0F, 16, 16, 16, 16);
         if (this.shellW >= 580) {
-            graphics.drawString(this.font, "CloakCraft", this.shellX + 29, this.shellY + 9, COL_TEXT_PRIMARY);
+            graphics.text(this.font, "CloakCraft", this.shellX + 29, this.shellY + 9, COL_TEXT_PRIMARY);
             boolean enabled = CloakCraftClient.config().enabled;
-            graphics.drawString(
+            graphics.text(
                 this.font,
-                enabled ? "1.21.11 • Active" : "1.21.11 • Paused",
+                PlatformCompat.minecraftVersion() + (enabled ? " • Active" : " • Paused"),
                 this.shellX + 29,
                 this.shellY + 19,
                 enabled ? COL_CAPE_BADGE : COL_ELYTRA_BADGE
@@ -660,17 +658,17 @@ public final class CloakCraftScreen extends Screen {
 
         // Right 3D preview dock
         renderPreviewDock(graphics, mouseX, mouseY);
+    }
 
-        // Native interactive widgets (buttons, search box, sliders)
-        super.render(graphics, mouseX, mouseY, partialTick);
-
-        // Auto-fading notification toast
+    @Override
+    protected void renderOverlay(UiCanvas graphics, int mouseX, int mouseY, float partialTick) {
+        // Auto-fading notification toast rendered above native widgets
         renderToast(graphics);
     }
 
-    private void renderSettingsChrome(GuiGraphics graphics) {
+    private void renderSettingsChrome(UiCanvas graphics) {
         CloakCraftConfig cfg = CloakCraftClient.config();
-        graphics.drawString(this.font, "Wardrobe & Render Settings", this.leftX + 12, this.leftY + 10, COL_TEXT_PRIMARY);
+        graphics.text(this.font, "Wardrobe & Render Settings", this.leftX + 12, this.leftY + 10, COL_TEXT_PRIMARY);
 
         // Explain active Wear Mode cleanly beneath the Wear Mode button
         int fullW = this.leftW - 24;
@@ -678,13 +676,13 @@ public final class CloakCraftScreen extends Screen {
         int descY = this.leftY + 26 + (twoCol ? 26 : 50) + 23;
         String desc = cfg.wearMode.description().getString();
         String trimmed = this.font.plainSubstrByWidth(desc, fullW);
-        graphics.drawString(this.font, trimmed, this.leftX + 12, descY, COL_ACCENT);
+        graphics.text(this.font, trimmed, this.leftX + 12, descY, COL_ACCENT);
 
         // Helpful local storage path footer
         int footY = this.leftY + this.leftH - 22;
         graphics.fill(this.leftX + 10, footY - 5, this.leftX + this.leftW - 10, footY - 4, COL_BORDER);
         String folderNote = "Storage: config/cloakcraft/{capes, elytras, library}  •  Drag & drop .png / .gif anytime";
-        graphics.drawString(
+        graphics.text(
             this.font,
             this.font.plainSubstrByWidth(folderNote, fullW),
             this.leftX + 12,
@@ -693,7 +691,7 @@ public final class CloakCraftScreen extends Screen {
         );
     }
 
-    private void renderAssetGrid(GuiGraphics graphics, int mouseX, int mouseY) {
+    private void renderAssetGrid(UiCanvas graphics, int mouseX, int mouseY) {
         CosmeticCategory category = this.activeTab.category;
         if (category == null) {
             return;
@@ -773,8 +771,8 @@ public final class CloakCraftScreen extends Screen {
                         }
                         int startX = cx + (m.cardW - (wingW * 2 + 3)) / 2;
                         int startY = thumbTop + (thumbAreaH - wingH) / 2;
-                        graphics.blit(RenderPipelines.GUI_TEXTURED, texId, startX, startY, wingU, 2.0F, wingW, wingH, 10, 20, 64, 32);
-                        graphics.blit(RenderPipelines.GUI_TEXTURED, texId, startX + wingW + 3, startY, wingU, 2.0F, wingW, wingH, 10, 20, 64, 32);
+                        graphics.blitGui(texId, startX, startY, wingU, 2.0F, wingW, wingH, 10, 20, 64, 32);
+                        graphics.blitGui(texId, startX + wingW + 3, startY, wingU, 2.0F, wingW, wingH, 10, 20, 64, 32);
                     } else if (asset.isCombinedSheet() && thumbAreaW >= 62) {
                         // Combined official cape+elytra PNG: show Cape + extracted Elytra wing side-by-side!
                         int capeH = Math.max(26, thumbAreaH - 4);
@@ -793,8 +791,8 @@ public final class CloakCraftScreen extends Screen {
                         int capeY = thumbTop + (thumbAreaH - capeH) / 2;
                         int wingY = thumbTop + (thumbAreaH - miniWingH) / 2;
                         graphics.fill(pairX - 1, capeY - 1, pairX + capeW + 1, capeY + capeH + 1, 0x55000000);
-                        graphics.blit(RenderPipelines.GUI_TEXTURED, texId, pairX, capeY, 1.0F, 1.0F, capeW, capeH, 10, 16, 64, 32);
-                        graphics.blit(RenderPipelines.GUI_TEXTURED, texId, pairX + capeW + pairGap, wingY, wingU, 2.0F, miniWingW, miniWingH, 10, 20, 64, 32);
+                        graphics.blitGui(texId, pairX, capeY, 1.0F, 1.0F, capeW, capeH, 10, 16, 64, 32);
+                        graphics.blitGui(texId, pairX + capeW + pairGap, wingY, wingU, 2.0F, miniWingW, miniWingH, 10, 20, 64, 32);
                     } else {
                         int capeH = Math.max(26, thumbAreaH - 4);
                         int capeW = Math.max(16, Math.round(capeH * (10.0F / 16.0F)));
@@ -805,24 +803,24 @@ public final class CloakCraftScreen extends Screen {
                         int px = cx + (m.cardW - capeW) / 2;
                         int py = thumbTop + (thumbAreaH - capeH) / 2;
                         graphics.fill(px - 1, py - 1, px + capeW + 1, py + capeH + 1, 0x55000000);
-                        graphics.blit(RenderPipelines.GUI_TEXTURED, texId, px, py, 1.0F, 1.0F, capeW, capeH, 10, 16, 64, 32);
+                        graphics.blitGui(texId, px, py, 1.0F, 1.0F, capeW, capeH, 10, 16, 64, 32);
                     }
                 }
             } else {
-                graphics.drawCenteredString(this.font, "Invalid", cx + m.cardW / 2, thumbTop + thumbAreaH / 2 - 4, COL_DANGER);
+                graphics.centeredText(this.font, "Invalid", cx + m.cardW / 2, thumbTop + thumbAreaH / 2 - 4, COL_DANGER);
             }
 
             // Top-left format / resolution badge
             String metaBadge = asset.isAnimated()
                 ? (asset.sourceFormat().equals("GIF") ? "GIF " : "ANIM ") + asset.frameCount() + "f"
                 : asset.resolutionBadge();
-            graphics.drawString(this.font, metaBadge, cx + 5, cy + 4, asset.isAnimated() ? COL_ACCENT : COL_TEXT_DIM);
+            graphics.text(this.font, metaBadge, cx + 5, cy + 4, asset.isAnimated() ? COL_ACCENT : COL_TEXT_DIM);
 
             // Top-right favorite star & delete button
             int starX = cx + m.cardW - 14;
             int starY = cy + 3;
             boolean overStar = isHovered && isInside(mouseX, mouseY, starX - 2, starY - 1, 14, 12);
-            graphics.drawString(
+            graphics.text(
                 this.font,
                 isFav ? "★" : "☆",
                 starX,
@@ -834,7 +832,7 @@ public final class CloakCraftScreen extends Screen {
                 int delX = starX - 13;
                 boolean confirming = asset.id().equals(this.pendingDeleteId);
                 boolean overDel = isInside(mouseX, mouseY, delX - 2, starY - 1, 12, 12);
-                graphics.drawString(
+                graphics.text(
                     this.font,
                     confirming ? "!" : "×",
                     delX,
@@ -857,31 +855,31 @@ public final class CloakCraftScreen extends Screen {
                     boolean overSeg = isInside(mouseX, mouseY, bx, stripY, segW, stripH);
                     graphics.fill(bx, stripY, bx + segW, stripY + stripH, overSeg ? 0xE60F172A : 0xCC0D1017);
                     drawBorder(graphics, bx, stripY, segW, stripH, overSeg ? colors[s] : COL_BORDER_BRIGHT);
-                    graphics.drawCenteredString(this.font, labels[s], bx + segW / 2, stripY + 3, overSeg ? colors[s] : COL_TEXT_PRIMARY);
+                    graphics.centeredText(this.font, labels[s], bx + segW / 2, stripY + 3, overSeg ? colors[s] : COL_TEXT_PRIMARY);
                 }
             }
 
             // Bottom title bar & active pills
             int nameY = cy + m.cardH - 21;
             String label = this.font.plainSubstrByWidth(asset.displayName(), m.cardW - 8);
-            graphics.drawCenteredString(this.font, label, cx + m.cardW / 2, nameY, COL_TEXT_PRIMARY);
+            graphics.centeredText(this.font, label, cx + m.cardW / 2, nameY, COL_TEXT_PRIMARY);
 
             int badgeY = cy + m.cardH - 11;
             if (isActiveCape && isActiveElytra) {
-                graphics.drawCenteredString(this.font, "● CAPE + WING", cx + m.cardW / 2, badgeY, COL_ACCENT);
+                graphics.centeredText(this.font, "● CAPE + WING", cx + m.cardW / 2, badgeY, COL_ACCENT);
             } else if (isActiveCape) {
-                graphics.drawCenteredString(this.font, "● ACTIVE CAPE", cx + m.cardW / 2, badgeY, COL_CAPE_BADGE);
+                graphics.centeredText(this.font, "● ACTIVE CAPE", cx + m.cardW / 2, badgeY, COL_CAPE_BADGE);
             } else if (isActiveElytra) {
-                graphics.drawCenteredString(this.font, "● ACTIVE WING", cx + m.cardW / 2, badgeY, COL_ELYTRA_BADGE);
+                graphics.centeredText(this.font, "● ACTIVE WING", cx + m.cardW / 2, badgeY, COL_ELYTRA_BADGE);
             } else if (asset.isBundled()) {
-                graphics.drawCenteredString(this.font, "LIBRARY • BOTH", cx + m.cardW / 2, badgeY, COL_TEXT_DIM);
+                graphics.centeredText(this.font, "LIBRARY • BOTH", cx + m.cardW / 2, badgeY, COL_TEXT_DIM);
             } else if (!asset.isValid()) {
-                graphics.drawCenteredString(this.font, "CHECK FILE", cx + m.cardW / 2, badgeY, COL_DANGER);
+                graphics.centeredText(this.font, "CHECK FILE", cx + m.cardW / 2, badgeY, COL_DANGER);
             } else if (asset.isCombinedSheet()) {
                 String sub = (category != asset.category()) ? "FROM SHEET" : "CAPE + WING";
-                graphics.drawCenteredString(this.font, sub, cx + m.cardW / 2, badgeY, COL_TEXT_MUTED);
+                graphics.centeredText(this.font, sub, cx + m.cardW / 2, badgeY, COL_TEXT_MUTED);
             } else {
-                graphics.drawCenteredString(this.font, asset.isHd() ? "HD READY" : "CUSTOM", cx + m.cardW / 2, badgeY, COL_TEXT_DIM);
+                graphics.centeredText(this.font, asset.isHd() ? "HD READY" : "CUSTOM", cx + m.cardW / 2, badgeY, COL_TEXT_DIM);
             }
         }
 
@@ -898,7 +896,7 @@ public final class CloakCraftScreen extends Screen {
         }
     }
 
-    private void renderEmptyState(GuiGraphics graphics, CosmeticCategory category) {
+    private void renderEmptyState(UiCanvas graphics, CosmeticCategory category) {
         int cx = this.gridX + this.gridW / 2;
         int cy = this.gridY + this.gridH / 2;
         int boxW = Math.min(this.gridW - 20, 260);
@@ -918,14 +916,14 @@ public final class CloakCraftScreen extends Screen {
             title = Component.translatable("screen.cloakcraft.empty.capes").getString();
         }
 
-        graphics.drawCenteredString(this.font, title, cx, by + 16, COL_TEXT_PRIMARY);
+        graphics.centeredText(this.font, title, cx, by + 16, COL_TEXT_PRIMARY);
         String hint1 = "Upload or drag & drop .png / .gif files onto this window.";
         String hint2 = "Full 64×32 Minecraft cape+elytra PNGs load BOTH — no cropping!";
-        graphics.drawCenteredString(this.font, this.font.plainSubstrByWidth(hint1, boxW - 14), cx, by + 33, COL_TEXT_MUTED);
-        graphics.drawCenteredString(this.font, this.font.plainSubstrByWidth(hint2, boxW - 14), cx, by + 46, COL_ACCENT);
+        graphics.centeredText(this.font, this.font.plainSubstrByWidth(hint1, boxW - 14), cx, by + 33, COL_TEXT_MUTED);
+        graphics.centeredText(this.font, this.font.plainSubstrByWidth(hint2, boxW - 14), cx, by + 46, COL_ACCENT);
     }
 
-    private void renderPreviewDock(GuiGraphics graphics, int mouseX, int mouseY) {
+    private void renderPreviewDock(UiCanvas graphics, int mouseX, int mouseY) {
         CloakCraftConfig cfg = CloakCraftClient.config();
         CosmeticTextureManager manager = CloakCraftClient.textures();
 
@@ -933,7 +931,7 @@ public final class CloakCraftScreen extends Screen {
         drawBorder(graphics, this.rightX, this.rightY, this.rightX + this.rightW, this.rightY + this.rightH, COL_BORDER);
 
         // Dock header
-        graphics.drawString(
+        graphics.text(
             this.font,
             Component.translatable("screen.cloakcraft.preview.title"),
             this.stageX,
@@ -941,7 +939,7 @@ public final class CloakCraftScreen extends Screen {
             COL_TEXT_PRIMARY
         );
         String angleHint = "Drag 360°";
-        graphics.drawString(
+        graphics.text(
             this.font,
             angleHint,
             this.stageX + this.stageW - this.font.width(angleHint),
@@ -1000,8 +998,8 @@ public final class CloakCraftScreen extends Screen {
             }
 
             int valMaxW = Math.max(30, this.stageW - 46);
-            graphics.drawString(this.font, "Cape:", this.stageX + 6, infoY + 7, COL_TEXT_MUTED);
-            graphics.drawString(
+            graphics.text(this.font, "Cape:", this.stageX + 6, infoY + 7, COL_TEXT_MUTED);
+            graphics.text(
                 this.font,
                 this.font.plainSubstrByWidth(capeLabel, valMaxW),
                 this.stageX + 40,
@@ -1009,8 +1007,8 @@ public final class CloakCraftScreen extends Screen {
                 cape != null ? COL_CAPE_BADGE : COL_TEXT_DIM
             );
 
-            graphics.drawString(this.font, "Wing:", this.stageX + 6, infoY + 21, COL_TEXT_MUTED);
-            graphics.drawString(
+            graphics.text(this.font, "Wing:", this.stageX + 6, infoY + 21, COL_TEXT_MUTED);
+            graphics.text(
                 this.font,
                 this.font.plainSubstrByWidth(elytraLabel, valMaxW),
                 this.stageX + 40,
@@ -1020,7 +1018,7 @@ public final class CloakCraftScreen extends Screen {
         }
     }
 
-    private void renderToast(GuiGraphics graphics) {
+    private void renderToast(UiCanvas graphics) {
         if (this.toastMessage == null) {
             return;
         }
@@ -1037,7 +1035,7 @@ public final class CloakCraftScreen extends Screen {
         graphics.fill(tx, ty, tx + tw, ty + th, 0xF20F172A);
         drawBorder(graphics, tx, ty, tw, th, this.toastAccent);
         graphics.fill(tx + 1, ty + 1, tx + 4, ty + th - 1, this.toastAccent);
-        graphics.drawCenteredString(
+        graphics.centeredText(
             this.font,
             this.font.plainSubstrByWidth(this.toastMessage, tw - 14),
             tx + tw / 2 + 1,
@@ -1051,13 +1049,13 @@ public final class CloakCraftScreen extends Screen {
         double mx = event.x();
         double my = event.y();
 
-        if (event.button() == GLFW.GLFW_MOUSE_BUTTON_LEFT
+        if (event.button() == InputConstants.MOUSE_BUTTON_LEFT
             && isInside(mx, my, this.stageX, this.stageY, this.stageW, this.stageH)) {
             this.draggingPreview = true;
             return true;
         }
 
-        if (event.button() == GLFW.GLFW_MOUSE_BUTTON_LEFT
+        if (event.button() == InputConstants.MOUSE_BUTTON_LEFT
             && this.activeTab != Tab.SETTINGS
             && isInside(mx, my, this.gridX, this.gridY, this.gridW, this.gridH)) {
             if (handleGridClick(mx, my, doubleClick)) {
@@ -1201,7 +1199,7 @@ public final class CloakCraftScreen extends Screen {
 
     @Override
     public boolean mouseReleased(MouseButtonEvent event) {
-        if (event.button() == GLFW.GLFW_MOUSE_BUTTON_LEFT) {
+        if (event.button() == InputConstants.MOUSE_BUTTON_LEFT) {
             this.draggingPreview = false;
         }
         return super.mouseReleased(event);
@@ -1209,7 +1207,7 @@ public final class CloakCraftScreen extends Screen {
 
     @Override
     public boolean mouseDragged(MouseButtonEvent event, double dragX, double dragY) {
-        if (this.draggingPreview && event.button() == GLFW.GLFW_MOUSE_BUTTON_LEFT) {
+        if (this.draggingPreview && event.button() == InputConstants.MOUSE_BUTTON_LEFT) {
             this.previewYaw = (this.previewYaw - (float) dragX * 1.15F) % 360.0F;
             this.previewPitch = Math.max(-42.0F, Math.min(42.0F, this.previewPitch + (float) dragY * 0.65F));
             return true;
@@ -1230,12 +1228,12 @@ public final class CloakCraftScreen extends Screen {
 
     @Override
     public boolean keyPressed(KeyEvent event) {
-        if (event.key() == GLFW.GLFW_KEY_ESCAPE) {
+        if (event.key() == InputConstants.KEY_ESCAPE) {
             onClose();
             return true;
         }
         // Let M close the menu quickly unless typing inside the search input
-        if (event.key() == GLFW.GLFW_KEY_M && (this.searchBox == null || !this.searchBox.isFocused())) {
+        if (event.key() == InputConstants.KEY_M && (this.searchBox == null || !this.searchBox.isFocused())) {
             onClose();
             return true;
         }
@@ -1268,7 +1266,7 @@ public final class CloakCraftScreen extends Screen {
         return px >= x && px < x + w && py >= y && py < y + h;
     }
 
-    private static void drawBorder(GuiGraphics g, int x, int y, int w, int h, int color) {
+    private static void drawBorder(UiCanvas g, int x, int y, int w, int h, int color) {
         g.fill(x, y, x + w, y + 1, color);
         g.fill(x, y + h - 1, x + w, y + h, color);
         g.fill(x, y, x + 1, y + h, color);

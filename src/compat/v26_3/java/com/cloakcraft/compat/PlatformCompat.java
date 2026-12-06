@@ -1,0 +1,42 @@
+package com.cloakcraft.compat;
+
+import com.mojang.blaze3d.Blaze3D;
+import net.fabricmc.fabric.api.client.keymapping.v1.KeyMappingHelper;
+import net.fabricmc.loader.api.FabricLoader;
+import net.minecraft.client.KeyMapping;
+import net.minecraft.client.player.LocalPlayer;
+import net.minecraft.network.chat.Component;
+import net.minecraft.util.LightCoordsUtil;
+
+import java.nio.file.Path;
+
+/**
+ * Version-specific Minecraft & Fabric API bridge for Minecraft 26.3.x (SDL3 / Blaze3D.openPath).
+ */
+public final class PlatformCompat {
+    public static final int FULL_BRIGHT = LightCoordsUtil.FULL_BRIGHT;
+
+    private static final String MC_VERSION = FabricLoader.getInstance()
+        .getModContainer("minecraft")
+        .map(c -> c.getMetadata().getVersion().getFriendlyString())
+        .orElse("26.3");
+
+    private PlatformCompat() {
+    }
+
+    public static KeyMapping registerKeyMapping(KeyMapping mapping) {
+        return KeyMappingHelper.registerKeyMapping(mapping);
+    }
+
+    public static void sendActionBar(LocalPlayer player, Component message) {
+        player.sendOverlayMessage(message);
+    }
+
+    public static void openFolder(Path dir) {
+        Blaze3D.openPath(dir);
+    }
+
+    public static String minecraftVersion() {
+        return MC_VERSION;
+    }
+}

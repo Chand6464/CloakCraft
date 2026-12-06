@@ -1,4 +1,4 @@
-name: Build CloakCraft (Fabric 1.21.11)
+name: Build CloakCraft (Fabric 1.21.11 - 26.3)
 
 on:
   push:
@@ -8,32 +8,72 @@ on:
 
 jobs:
   build:
+    name: Fabric ${{ matrix.target }}
     runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - target: '1.21.11'
+            java: '21'
+            gradle: '9.2.1'
+          - target: '26.1'
+            java: '25'
+            gradle: '9.8.2'
+          - target: '26.2'
+            java: '25'
+            gradle: '9.8.2'
+          - target: '26.3'
+            java: '25'
+            gradle: '9.8.2'
 
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Set up JDK 21 (Temurin)
+      - name: Set up JDK ${{ matrix.java }} (Temurin)
         uses: actions/setup-java@v4
         with:
-          java-version: '21'
+          java-version: ${{ matrix.java }}
           distribution: 'temurin'
 
-      - name: Set up Gradle 9.2.1
+      - name: Set up Gradle ${{ matrix.gradle }}
         uses: gradle/actions/setup-gradle@v4
         with:
-          gradle-version: '9.2.1'
+          gradle-version: ${{ matrix.gradle }}
 
-      - name: Build Fabric Mod JAR
-        run: gradle build --no-daemon
+      - name: Build Fabric Mod JAR (${{ matrix.target }})
+        run: gradle -Ptarget=${{ matrix.target }} build --no-daemon
 
-      - name: Upload Mod JAR Artifact
+      - name: Upload Mod JAR Artifact (${{ matrix.target }})
         uses: actions/upload-artifact@v4
         with:
-          name: cloakcraft-fabric-1.21.11
+          name: cloakcraft-fabric-${{ matrix.target }}
           path: |
             build/libs/*.jar
             !build/libs/*-sources.jar
             !build/libs/*-dev.jar
+          if-no-files-found: error
+
+  bundle:
+    name: Bundle All Version JARs
+    needs: build
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Download all version JARs
+        uses: actions/download-artifact@v4
+        with:
+          pattern: cloakcraft-fabric-*
+          path: dist
+          merge-multiple: true
+
+      - name: List bundled JARs
+        run: ls -lh dist/
+
+      - name: Upload combined artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: cloakcraft-all-versions
+          path: dist/*.jar
           if-no-files-found: error
