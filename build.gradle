@@ -19,7 +19,6 @@ repositories {
 }
 
 loom {
-    clientOnlyMinecraftJar()
     mods {
         "cloakcraft" {
             sourceSet sourceSets.main

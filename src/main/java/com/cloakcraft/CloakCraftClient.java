@@ -40,14 +40,14 @@ public final class CloakCraftClient implements ClientModInitializer {
 
         openWardrobeKey = KeyBindingHelper.registerKeyBinding(new KeyMapping(
             "key.cloakcraft.open_menu",
-            InputConstants.Type.KEYBOARD,
+            InputConstants.Type.KEYSYM,
             GLFW.GLFW_KEY_M,
             keyCategory
         ));
 
         toggleEnabledKey = KeyBindingHelper.registerKeyBinding(new KeyMapping(
             "key.cloakcraft.toggle_enabled",
-            InputConstants.Type.KEYBOARD,
+            InputConstants.Type.KEYSYM,
             InputConstants.UNKNOWN.getValue(),
             keyCategory
         ));
