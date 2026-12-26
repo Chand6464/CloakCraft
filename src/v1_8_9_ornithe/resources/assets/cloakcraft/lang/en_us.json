@@ -1,0 +1,55 @@
+{
+  "key.category.cloakcraft.main": "CloakCraft",
+  "key.cloakcraft.open_menu": "Open Cape Wardrobe",
+  "key.cloakcraft.toggle_enabled": "Toggle Custom Capes",
+
+  "screen.cloakcraft.title": "CloakCraft Wardrobe",
+  "screen.cloakcraft.skin_button": "Custom Capes...",
+
+  "screen.cloakcraft.tab.capes": "My Capes",
+  "screen.cloakcraft.tab.library": "Animated Library",
+  "screen.cloakcraft.tab.settings": "Settings",
+
+  "screen.cloakcraft.action.upload": "+ Upload PNG / GIF",
+  "screen.cloakcraft.action.open_folder": "Folder",
+  "screen.cloakcraft.action.reload": "Reload",
+  "screen.cloakcraft.action.done": "Done",
+  "screen.cloakcraft.action.clear_cape": "Clear Cape",
+  "screen.cloakcraft.action.reset_all": "Reset Cape to Vanilla",
+  "screen.cloakcraft.action.equip": "Equip",
+  "screen.cloakcraft.action.favorites_only": "Favorites",
+
+  "screen.cloakcraft.search.placeholder": "Search capes, HD, GIF, animated...",
+
+  "screen.cloakcraft.preview.title": "Live 3D Preview",
+  "screen.cloakcraft.preview.drag_hint": "Drag to rotate 360°",
+  "screen.cloakcraft.preview.flip": "Flip",
+  "screen.cloakcraft.preview.anim_play": "Anim: ON",
+  "screen.cloakcraft.preview.anim_pause": "Anim: OFF",
+  "screen.cloakcraft.preview.title_screen_note": "2D Swatch Preview (join a world for live 3D skin)",
+
+  "screen.cloakcraft.active.cape": "Active Cape",
+  "screen.cloakcraft.active.none": "Vanilla / None",
+
+  "screen.cloakcraft.setting.enabled": "Mod Enabled",
+  "screen.cloakcraft.setting.fps": "Animation Speed",
+  "screen.cloakcraft.setting.file_timings": "File Frame Delays",
+  "screen.cloakcraft.setting.smooth_filter": "Texture Filter",
+  "screen.cloakcraft.setting.skin_button": "Skin Menu Button",
+  "screen.cloakcraft.setting.legacy_pad": "Auto-Pad Legacy PNG",
+
+  "screen.cloakcraft.empty.capes": "No custom capes uploaded yet.",
+  "screen.cloakcraft.empty.hint": "Upload 64x32 official Minecraft cape PNGs, HD 2:1 PNGs, or animated GIFs — no cropping needed.",
+
+  "screen.cloakcraft.toast.imported": "Imported %s (%dx%d%s)",
+  "screen.cloakcraft.toast.deleted": "Deleted %s",
+  "screen.cloakcraft.toast.reloaded": "Reloaded %d cape(s)",
+  "screen.cloakcraft.toast.reset": "Reset cape selection to vanilla",
+  "screen.cloakcraft.toast.toggled_on": "CloakCraft enabled",
+  "screen.cloakcraft.toast.toggled_off": "CloakCraft disabled (vanilla view)",
+  "screen.cloakcraft.toast.error_format": "Unsupported file: %s (use PNG or GIF)",
+  "screen.cloakcraft.toast.error_import": "Import failed: %s",
+  "screen.cloakcraft.toast.confirm_delete": "Click x again to delete %s",
+
+  "modmenu.descriptionTranslation.cloakcraft": "Upload static and animated custom PNG/GIF capes on 1.8.9 (Ornithe) with a live 3D wardrobe menu and built-in animated cape library."
+}

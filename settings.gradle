@@ -5,20 +5,19 @@ pluginManagement {
             url = 'https://maven.fabricmc.net/'
         }
         maven {
+            name = 'Ornithe Releases'
+            url = 'https://maven.ornithemc.net/releases'
+        }
+        maven {
+            name = 'Ornithe Snapshots'
+            url = 'https://maven.ornithemc.net/snapshots'
+        }
+        maven {
             name = 'legacy-fabric'
             url = 'https://maven.legacyfabric.net/'
         }
         mavenCentral()
         gradlePluginPortal()
-    }
-    plugins {
-        // Legacy Minecraft (1.8.9, Gradle 9.4.0, JDK 21 -> Java 8 target)
-        id 'net.fabricmc.fabric-loom-remap' version '1.16.1'
-        id 'legacy-looming' version '1.16.1'
-        // Obfuscated Minecraft (1.21.11, Gradle 9.2.1, JDK 21)
-        id 'fabric-loom' version '1.14.10'
-        // Unobfuscated Minecraft (26.1, 26.2, 26.3, Gradle 9.8.2, JDK 25)
-        id 'net.fabricmc.fabric-loom' version '1.19.7'
     }
 }
 
@@ -27,6 +26,8 @@ rootProject.name = 'cloakcraft'
 def selectedTarget = providers.gradleProperty('target').orElse('1.21.11').get()
 if (selectedTarget == '1.8.9') {
     rootProject.buildFileName = 'build-1_8_9.gradle'
+} else if (selectedTarget == '1.8.9-ornithe') {
+    rootProject.buildFileName = 'build-1_8_9_ornithe.gradle'
 } else if (selectedTarget != '1.21.11') {
     rootProject.buildFileName = 'build-unobf.gradle'
 }

@@ -1,4 +1,4 @@
-name: Build CloakCraft (Fabric 1.8.9, 1.21.11 - 26.3)
+name: Build CloakCraft (Fabric & Ornithe 1.8.9, 1.21.11 - 26.3)
 
 on:
   push:
@@ -17,6 +17,9 @@ jobs:
           - target: '1.8.9'
             java: '21'
             gradle: '9.4.0'
+          - target: '1.8.9-ornithe'
+            java: '25'
+            gradle: '9.9.0'
           - target: '1.21.11'
             java: '21'
             gradle: '9.2.1'

@@ -67,16 +67,24 @@ You can also expand the library by dropping your own animated strips or GIFs int
 3. Optionally install **[Mod Menu](https://modrinth.com/mod/modmenu)** for quick title-screen access.
 4. Drop the matching **CloakCraft** `.jar` into your `.minecraft/mods/` folder.
 
-### Minecraft `1.8.9` *(Cape-Only Legacy Fabric Edition)*
-1. Install **Fabric Loader** via **[Legacy Fabric](https://legacyfabric.net/)**.
-2. Download and install **[Legacy Fabric API](https://modrinth.com/mod/legacy-fabric-api)** *(required)*.
-3. Drop `cloakcraft-1.1.0+mc1.8.9.jar` into your `.minecraft/mods/` folder *(built as a cape-only edition since Minecraft 1.8.9 has no elytra)*.
+### Minecraft `1.8.9` *(Cape-Only Editions)*
+Choose the JAR matching your `1.8.9` mod loader *(both are cape-only since Minecraft 1.8.9 has no elytra)*:
+- **OrnitheMC (`OneClient Prism 1.8.9`, Modrinth Ornithe packs):**
+  1. Install **[OrnitheMC](https://ornithemc.net/)** (Fabric Loader `0.18.0+` — already included in *OneClient Prism 1.8.9*).
+  2. Download and install **[Ornithe Standard Libraries](https://modrinth.com/mod/osl)** *(required)*.
+  3. Optionally install **[Mod Menu Ornithe](https://modrinth.com/mod/modmenu-ornithe)**.
+  4. Drop `cloakcraft-1.1.0+mc1.8.9-ornithe.jar` into your `mods/` folder.
+- **Legacy Fabric:**
+  1. Install **Fabric Loader** via **[Legacy Fabric](https://legacyfabric.net/)**.
+  2. Download and install **[Legacy Fabric API](https://modrinth.com/mod/legacy-fabric-api)** *(required)*.
+  3. Drop `cloakcraft-1.1.0+mc1.8.9.jar` into your `.minecraft/mods/` folder.
 
 ### Supported Minecraft Versions
 
 | Minecraft Version | Mod File | Dependencies | Java Required |
 | :--- | :--- | :--- | :--- |
-| **1.8.9** *(Cape-Only)* | `cloakcraft-1.1.0+mc1.8.9.jar` | Legacy Fabric Loader `0.16.0+` + Legacy Fabric API | Java 8+ |
+| **1.8.9 (Ornithe)** *(Cape-Only)* | `cloakcraft-1.1.0+mc1.8.9-ornithe.jar` | Fabric Loader `0.18.0+` (Ornithe) + Ornithe Standard Libraries | Java 8+ |
+| **1.8.9 (Legacy Fabric)** *(Cape-Only)* | `cloakcraft-1.1.0+mc1.8.9.jar` | Legacy Fabric Loader `0.16.0+` + Legacy Fabric API | Java 8+ |
 | **1.21.11** | `cloakcraft-1.1.0+mc1.21.11.jar` | Fabric Loader `0.18.4+` + Fabric API | Java 21 |
 | **26.1 – 26.1.2** | `cloakcraft-1.1.0+mc26.1.jar` | Fabric Loader `0.18.4+` + Fabric API | Java 25 |
 | **26.2** | `cloakcraft-1.1.0+mc26.2.jar` | Fabric Loader `0.19.3+` + Fabric API | Java 25 |
@@ -107,11 +115,14 @@ Yes! Either adjust the **Anim Speed** slider in Settings or place a standard `<f
 <details>
 <summary><strong>Building from Source (Developers)</strong></summary>
 
-Source code is hosted on [GitHub](https://github.com/Chand6464/CloakCraft). Every push to `main` runs a GitHub Actions matrix that builds all five version JARs into the `cloakcraft-all-versions` artifact.
+Source code is hosted on [GitHub](https://github.com/Chand6464/CloakCraft). Every push to `main` runs a GitHub Actions matrix that builds all six version JARs into the `cloakcraft-all-versions` artifact.
 
 ```bash
 # Minecraft 1.8.9 Legacy Fabric (JDK 21 compiling to Java 8 + Gradle 9.4.0)
 gradle -Ptarget=1.8.9 build
+
+# Minecraft 1.8.9 Ornithe Gen2 (JDK 25 compiling to Java 8 + Gradle 9.9.0)
+gradle -Ptarget=1.8.9-ornithe build
 
 # Minecraft 1.21.11 (JDK 21 + Gradle 9.2.1)
 gradle build

@@ -1,6 +1,6 @@
 plugins {
-    id 'net.fabricmc.fabric-loom-remap'
-    id 'legacy-looming'
+    id 'net.fabricmc.fabric-loom-remap' version '1.16.1'
+    id 'legacy-looming' version '1.16.1'
     id 'maven-publish'
 }
 
