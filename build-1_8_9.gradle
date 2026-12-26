@@ -1,0 +1,133 @@
+plugins {
+    id 'net.fabricmc.fabric-loom-remap'
+    id 'legacy-looming'
+    id 'maven-publish'
+}
+
+def selectedTarget = (findProperty('target') ?: '1.8.9').toString()
+def targetPropsFile = file("versions/${selectedTarget}.properties")
+if (!targetPropsFile.exists()) {
+    throw new GradleException("Unknown build target '${selectedTarget}'. Expected 1.8.9 for build-1_8_9.gradle.")
+}
+def targetProps = new Properties()
+targetPropsFile.withInputStream { targetProps.load(it) }
+
+def mcVersion = targetProps.getProperty('minecraft_version')
+def mcRange = targetProps.getProperty('minecraft_range')
+def yarnBuild = targetProps.getProperty('yarn_build')
+def loaderVersion = targetProps.getProperty('loader_version')
+def minLoaderVersion = targetProps.getProperty('min_loader_version')
+def fabricVersion = targetProps.getProperty('fabric_version')
+def modmenuVersion = targetProps.getProperty('modmenu_version')
+def modmenuRange = targetProps.getProperty('modmenu_range')
+def javaVer = Integer.parseInt(targetProps.getProperty('java_version'))
+def artifactMcTag = targetProps.getProperty('artifact_mc_tag')
+
+version = "${project.mod_version}+mc${artifactMcTag}"
+group = project.maven_group
+
+base {
+    archivesName = project.archives_base_name
+}
+
+sourceSets {
+    main {
+        java.srcDirs = ['src/v1_8_9/java']
+        resources.srcDirs = ['src/v1_8_9/resources']
+    }
+}
+
+repositories {
+    maven {
+        name = 'Modrinth'
+        url = 'https://api.modrinth.com/maven'
+        content {
+            includeGroup 'maven.modrinth'
+        }
+    }
+    mavenCentral()
+}
+
+loom {
+    mods {
+        "cloakcraft" {
+            sourceSet sourceSets.main
+        }
+    }
+}
+
+dependencies {
+    minecraft "com.mojang:minecraft:${mcVersion}"
+    mappings(legacy.yarn(mcVersion, yarnBuild))
+    modImplementation "net.fabricmc:fabric-loader:${loaderVersion}"
+
+    // Legacy Fabric API (keybindings, lifecycle/registry helpers)
+    modImplementation "net.legacyfabric.legacy-fabric-api:legacy-fabric-api:${fabricVersion}"
+
+    // Optional Legacy Mod Menu integration (compile-only so Mod Menu is never required at runtime)
+    modCompileOnly "maven.modrinth:legacy-mod-menu:${modmenuVersion}"
+}
+
+processResources {
+    def modVer = project.version.toString()
+    inputs.property "version", modVer
+    inputs.property "minecraft_range", mcRange
+    inputs.property "min_loader_version", minLoaderVersion
+    inputs.property "java_version", javaVer
+    inputs.property "modmenu_range", modmenuRange
+
+    // Reuse shared CloakCraft mod icon and the 8 offline animated library cape PNGs/catalog
+    from('src/main/resources') {
+        include 'assets/cloakcraft/icon.png'
+        include 'assets/cloakcraft/library/catalog.json'
+        include 'assets/cloakcraft/textures/library/**'
+    }
+
+    filesMatching("fabric.mod.json") {
+        expand(
+            "version": modVer,
+            "minecraft_range": mcRange,
+            "min_loader_version": minLoaderVersion,
+            "java_version": javaVer,
+            "modmenu_range": modmenuRange
+        )
+    }
+
+    filesMatching("cloakcraft.mixins.json") {
+        expand(
+            "java_version": javaVer
+        )
+    }
+}
+
+tasks.withType(JavaCompile).configureEach {
+    it.options.encoding = "UTF-8"
+    if (JavaVersion.current().isJava9Compatible()) {
+        it.options.release = javaVer
+    }
+}
+
+java {
+    withSourcesJar()
+    sourceCompatibility = JavaVersion.toVersion(javaVer)
+    targetCompatibility = JavaVersion.toVersion(javaVer)
+}
+
+jar {
+    def archiveName = project.base.archivesName.get()
+    inputs.property "archiveName", archiveName
+    from("LICENSE") {
+        rename { "${it}_${archiveName}" }
+    }
+}
+
+publishing {
+    publications {
+        create("mavenJava", MavenPublication) {
+            artifactId = project.archives_base_name
+            from components.java
+        }
+    }
+    repositories {
+    }
+}

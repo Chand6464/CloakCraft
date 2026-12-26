@@ -1,0 +1,36 @@
+{
+  "schemaVersion": 1,
+  "id": "cloakcraft",
+  "version": "${version}",
+  "name": "CloakCraft",
+  "description": "Client-side custom static, HD, and animated PNG/GIF capes for Minecraft 1.8.9 with a live 3D wardrobe menu and built-in animated cape library.",
+  "authors": [
+    "CloakCraft"
+  ],
+  "contact": {
+    "sources": "https://github.com/Chand6464/CloakCraft"
+  },
+  "license": "MIT",
+  "icon": "assets/cloakcraft/icon.png",
+  "environment": "client",
+  "entrypoints": {
+    "client": [
+      "com.cloakcraft.CloakCraftClient"
+    ],
+    "modmenu": [
+      "com.cloakcraft.compat.CloakCraftModMenu"
+    ]
+  },
+  "mixins": [
+    "cloakcraft.mixins.json"
+  ],
+  "depends": {
+    "fabricloader": ">=${min_loader_version}",
+    "minecraft": "${minecraft_range}",
+    "legacy-fabric-api": "*",
+    "java": ">=${java_version}"
+  },
+  "suggests": {
+    "modmenu": "${modmenu_range}"
+  }
+}

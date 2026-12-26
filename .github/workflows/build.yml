@@ -1,4 +1,4 @@
-name: Build CloakCraft (Fabric 1.21.11 - 26.3)
+name: Build CloakCraft (Fabric 1.8.9, 1.21.11 - 26.3)
 
 on:
   push:
@@ -14,6 +14,9 @@ jobs:
       fail-fast: false
       matrix:
         include:
+          - target: '1.8.9'
+            java: '21'
+            gradle: '9.4.0'
           - target: '1.21.11'
             java: '21'
             gradle: '9.2.1'

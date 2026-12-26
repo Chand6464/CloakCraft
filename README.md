@@ -61,19 +61,26 @@ You can also expand the library by dropping your own animated strips or GIFs int
 
 ## Installation & Requirements
 
+### Modern Minecraft (`1.21.11` – `26.3`)
 1. Install **Fabric Loader** (`0.20.1` recommended).
 2. Download and install **[Fabric API](https://modrinth.com/mod/fabric-api)** *(required)* matching your Minecraft version.
 3. Optionally install **[Mod Menu](https://modrinth.com/mod/modmenu)** for quick title-screen access.
 4. Drop the matching **CloakCraft** `.jar` into your `.minecraft/mods/` folder.
 
+### Minecraft `1.8.9` *(Cape-Only Legacy Fabric Edition)*
+1. Install **Fabric Loader** via **[Legacy Fabric](https://legacyfabric.net/)**.
+2. Download and install **[Legacy Fabric API](https://modrinth.com/mod/legacy-fabric-api)** *(required)*.
+3. Drop `cloakcraft-1.1.0+mc1.8.9.jar` into your `.minecraft/mods/` folder *(built as a cape-only edition since Minecraft 1.8.9 has no elytra)*.
+
 ### Supported Minecraft Versions
 
-| Minecraft Version | Mod File | Java Required | Min Fabric Loader |
+| Minecraft Version | Mod File | Dependencies | Java Required |
 | :--- | :--- | :--- | :--- |
-| **1.21.11** | `cloakcraft-1.1.0+mc1.21.11.jar` | Java 21 | `0.18.4+` |
-| **26.1 – 26.1.2** | `cloakcraft-1.1.0+mc26.1.jar` | Java 25 | `0.18.4+` |
-| **26.2** | `cloakcraft-1.1.0+mc26.2.jar` | Java 25 | `0.19.3+` |
-| **26.3** | `cloakcraft-1.1.0+mc26.3.jar` | Java 25 | `0.19.5+` |
+| **1.8.9** *(Cape-Only)* | `cloakcraft-1.1.0+mc1.8.9.jar` | Legacy Fabric Loader `0.16.0+` + Legacy Fabric API | Java 8+ |
+| **1.21.11** | `cloakcraft-1.1.0+mc1.21.11.jar` | Fabric Loader `0.18.4+` + Fabric API | Java 21 |
+| **26.1 – 26.1.2** | `cloakcraft-1.1.0+mc26.1.jar` | Fabric Loader `0.18.4+` + Fabric API | Java 25 |
+| **26.2** | `cloakcraft-1.1.0+mc26.2.jar` | Fabric Loader `0.19.3+` + Fabric API | Java 25 |
+| **26.3** | `cloakcraft-1.1.0+mc26.3.jar` | Fabric Loader `0.19.5+` + Fabric API | Java 25 |
 
 ---
 
@@ -85,7 +92,7 @@ No — CloakCraft is strictly client-side so it works privately on every server 
 **Where are my uploaded files stored?**
 Everything is saved locally inside your Minecraft folder:
 - `config/cloakcraft/capes/` — Uploaded capes & combined cape+elytra sheets
-- `config/cloakcraft/elytras/` — Uploaded custom elytras
+- `config/cloakcraft/elytras/` — Uploaded custom elytras *(1.21.11 – 26.x)*
 - `config/cloakcraft/library/` — Extra custom animated library textures
 - `config/cloakcraft/config.json` — Saved settings, wear mode, active selections, and favorites
 
@@ -100,9 +107,12 @@ Yes! Either adjust the **Anim Speed** slider in Settings or place a standard `<f
 <details>
 <summary><strong>Building from Source (Developers)</strong></summary>
 
-Source code is hosted on [GitHub](https://github.com/Chand6464/CloakCraft). Every push to `main` runs a GitHub Actions matrix that builds all four version JARs into the `cloakcraft-all-versions` artifact.
+Source code is hosted on [GitHub](https://github.com/Chand6464/CloakCraft). Every push to `main` runs a GitHub Actions matrix that builds all five version JARs into the `cloakcraft-all-versions` artifact.
 
 ```bash
+# Minecraft 1.8.9 Legacy Fabric (JDK 21 compiling to Java 8 + Gradle 9.4.0)
+gradle -Ptarget=1.8.9 build
+
 # Minecraft 1.21.11 (JDK 21 + Gradle 9.2.1)
 gradle build
 

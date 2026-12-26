@@ -1,0 +1,13 @@
+{
+  "required": true,
+  "package": "com.cloakcraft.mixin",
+  "compatibilityLevel": "JAVA_8",
+  "client": [
+    "AbstractClientPlayerEntityMixin",
+    "MinecraftClientMixin",
+    "SkinOptionsScreenMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}
