@@ -28,7 +28,7 @@ import java.util.List;
 
 /**
  * Native in-game CloakCraft cape wardrobe for Minecraft 1.8.9 on Ornithe (cape-only edition).
- * Supports static/HD PNG & animated GIF/strip uploads, the offline 8-cape animated library,
+ * Supports static/HD PNG & animated GIF/strip uploads, the built-in 9-cape library,
  * live 360-degree rotatable 3D player preview, and crisp/linear filtering controls.
  */
 public final class CloakCraftScreen extends Screen {

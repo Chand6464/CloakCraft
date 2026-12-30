@@ -2,7 +2,7 @@
 
 **Upload and wear custom static, HD, and animated capes & elytras right inside Minecraft — no website, no account linking, and zero server installation required.**
 
-CloakCraft is a lightweight, **100% client-side** Fabric mod. It gives you a sleek in-game wardrobe with a live 360° 3D player preview, built-in animated capes, cape-to-elytra mirroring, simultaneous cape + elytra rendering, and automatic support for full official Minecraft cape PNGs with **no cropping needed**.
+CloakCraft is a lightweight, **100% client-side** Fabric mod. It gives you a sleek in-game wardrobe with a live 360° 3D player preview, built-in cape library, cape-to-elytra mirroring, simultaneous cape + elytra rendering, and automatic support for full official Minecraft cape PNGs with **no cropping needed**.
 
 > **Client-Side Only:** Works in singleplayer and on any multiplayer server (vanilla, Realms, Hypixel, SMPs, etc.). Only you see your custom cosmetics.
 
@@ -31,12 +31,12 @@ Choose from three wear modes with an adjustable **Cape Depth Offset** slider (`0
 ### Independent or Mirrored Elytras
 - Equip a completely separate custom PNG/GIF for your elytra, **or** toggle **Mirror Cape → Elytra** to match your wings to your cape (with synchronized animation playback).
 
-### 8 Built-In Animated Library Capes
-Play right out of the box with **8 offline, 12-frame animated capes** (each with matching elytra wing textures):
-- *Aurora Borealis* · *Crimson Ember* · *Void Nebula* · *Sakura Drift*
-- *Ocean Pulse* · *Cyber Matrix* · *Solar Crown* · *Frost Shimmer*
+### 9 Built-In Library Capes
+Play right out of the box with **9 built-in classic & themed capes** (each with matching official elytra wing textures on `1.21.11`–`26.4.1`):
+- *15th Anniversary* · *Aurora Cape* · *Avalanche* · *Cold Shoulder* · *Hero*
+- *Pounce Cape* · *Winter Wings* · *Purple Heart* · *Snow Golem*
 
-You can also expand the library by dropping your own animated strips or GIFs into `config/cloakcraft/library/`.
+You can also expand the library by dropping your own static or animated PNG/GIF files into `config/cloakcraft/library/`.
 
 ### Sleek In-Game Wardrobe & Live 3D Preview
 - **Live 360° 3D Player Preview:** Drag to orbit your character, flip front/back, toggle elytra visibility (even without an elytra equipped in survival), preview idle vs. gliding pose, and pause/resume animations.
@@ -52,7 +52,7 @@ You can also expand the library by dropping your own animated strips or GIFs int
    - Click the **CloakCraft** config button in **Mod Menu**.
    - Go to **Options → Skin Customization → Custom Capes & Elytras...**
 2. Click **`+ Upload PNG/GIF`** or **drag & drop** your `.png` / `.gif` file right onto the window.
-3. Click any card to equip it — hover a card for quick **Cape / Wing / Both** buttons, or switch to the **Library** tab for the bundled animated capes.
+3. Click any card to equip it — hover a card for quick **Cape / Wing / Both** buttons, or switch to the **Library** tab for the 9 bundled capes.
 4. Open the **Settings** tab to customize wear mode, cape depth offset, animation FPS, mirroring, and texture filtering.
 
 *(Optional: bind a key to **Toggle CloakCraft** in Controls to quickly switch custom cosmetics on or off in-game.)*
@@ -103,7 +103,7 @@ No — CloakCraft is strictly client-side so it works privately on every server 
 Everything is saved locally inside your Minecraft folder:
 - `config/cloakcraft/capes/` — Uploaded capes & combined cape+elytra sheets
 - `config/cloakcraft/elytras/` — Uploaded custom elytras *(1.21.11 – 26.x)*
-- `config/cloakcraft/library/` — Extra custom animated library textures
+- `config/cloakcraft/library/` — Extra custom library textures
 - `config/cloakcraft/config.json` — Saved settings, wear mode, active selections, and favorites
 
 **Is it compatible with cape physics mods like Wavey Capes?**

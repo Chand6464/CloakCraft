@@ -3,7 +3,7 @@
   "id": "cloakcraft",
   "version": "${version}",
   "name": "CloakCraft",
-  "description": "Client-side custom static, HD, and animated PNG/GIF capes for Minecraft 1.8.9 (Ornithe) with a live 3D wardrobe menu and built-in animated cape library.",
+  "description": "Client-side custom static, HD, and animated PNG/GIF capes for Minecraft 1.8.9 (Ornithe) with a live 3D wardrobe menu and built-in cape library.",
   "authors": [
     "CloakCraft"
   ],

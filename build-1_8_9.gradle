@@ -76,7 +76,7 @@ processResources {
     inputs.property "java_version", javaVer
     inputs.property "modmenu_range", modmenuRange
 
-    // Reuse shared CloakCraft mod icon and the 8 offline animated library cape PNGs/catalog
+    // Reuse shared CloakCraft mod icon and the 9 bundled library cape PNGs/catalog
     from('src/main/resources') {
         include 'assets/cloakcraft/icon.png'
         include 'assets/cloakcraft/library/catalog.json'

@@ -8,7 +8,7 @@
 
   "screen.cloakcraft.tab.capes": "My Capes",
   "screen.cloakcraft.tab.elytras": "My Elytras",
-  "screen.cloakcraft.tab.library": "Animated Library",
+  "screen.cloakcraft.tab.library": "Cape Library",
   "screen.cloakcraft.tab.settings": "Settings",
 
   "screen.cloakcraft.action.upload": "+ Upload PNG / GIF",
@@ -79,5 +79,5 @@
   "screen.cloakcraft.toast.error_import": "Import failed: %s",
   "screen.cloakcraft.toast.confirm_delete": "Click × again to delete %s",
 
-  "modmenu.descriptionTranslation.cloakcraft": "Upload static & animated custom PNG/GIF capes and elytras with a live 3D wardrobe menu, built-in animated library, and simultaneous cape + elytra wear."
+  "modmenu.descriptionTranslation.cloakcraft": "Upload static & animated custom PNG/GIF capes and elytras with a live 3D wardrobe menu, built-in cape library, and simultaneous cape + elytra wear."
 }

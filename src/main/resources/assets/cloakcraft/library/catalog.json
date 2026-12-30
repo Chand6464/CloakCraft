@@ -2,76 +2,85 @@
   "schemaVersion": 1,
   "entries": [
     {
-      "id": "aurora_borealis",
-      "name": "Aurora Borealis",
-      "description": "Shimmering northern lights curtain with teal & violet waves",
-      "texture": "assets/cloakcraft/textures/library/aurora_borealis.png",
-      "frameCount": 12,
-      "frameTimeMs": 110,
-      "tags": ["animated", "aurora", "cyan", "sky", "elytra-ready"]
+      "id": "15th_anniversary",
+      "name": "15th Anniversary",
+      "description": "Royal crimson and gold cape celebrating 15 years with a golden crown emblem",
+      "texture": "assets/cloakcraft/textures/library/15 aniiversary cape.png",
+      "frameCount": 1,
+      "frameTimeMs": 100,
+      "tags": ["anniversary", "crown", "crimson", "gold", "elytra-ready"]
     },
     {
-      "id": "crimson_ember",
-      "name": "Crimson Ember",
-      "description": "Rising molten sparks on obsidian cloth with ember trim",
-      "texture": "assets/cloakcraft/textures/library/crimson_ember.png",
-      "frameCount": 12,
-      "frameTimeMs": 95,
-      "tags": ["animated", "fire", "nether", "red", "elytra-ready"]
+      "id": "aurora_cape",
+      "name": "Aurora Cape",
+      "description": "Pastel rainbow shimmer speckled with glowing starlight sparkles",
+      "texture": "assets/cloakcraft/textures/library/Aurora Cape.png",
+      "frameCount": 1,
+      "frameTimeMs": 100,
+      "tags": ["aurora", "rainbow", "pastel", "sparkle", "elytra-ready"]
     },
     {
-      "id": "void_nebula",
-      "name": "Void Nebula",
-      "description": "Swirling End nebula laced with twinkling starlight",
-      "texture": "assets/cloakcraft/textures/library/void_nebula.png",
-      "frameCount": 12,
-      "frameTimeMs": 120,
-      "tags": ["animated", "space", "end", "purple", "elytra-ready"]
+      "id": "avalanche",
+      "name": "Avalanche",
+      "description": "Frosted glacier blue cape framed with dark crimson trim and golden medallions",
+      "texture": "assets/cloakcraft/textures/library/Avalanche.png",
+      "frameCount": 1,
+      "frameTimeMs": 100,
+      "tags": ["ice", "glacier", "blue", "crimson", "elytra-ready"]
     },
     {
-      "id": "sakura_drift",
-      "name": "Sakura Drift",
-      "description": "Cherry blossom petals drifting across dusk plum silk",
-      "texture": "assets/cloakcraft/textures/library/sakura_drift.png",
-      "frameCount": 12,
-      "frameTimeMs": 125,
-      "tags": ["animated", "sakura", "pink", "pastel", "elytra-ready"]
+      "id": "cold_shoulder",
+      "name": "Cold Shoulder",
+      "description": "Evergreen winter cloak accented with frosty snow trim and an icy emblem",
+      "texture": "assets/cloakcraft/textures/library/Cold Shoulder.png",
+      "frameCount": 1,
+      "frameTimeMs": 100,
+      "tags": ["winter", "green", "ice", "frost", "elytra-ready"]
     },
     {
-      "id": "ocean_pulse",
-      "name": "Ocean Pulse",
-      "description": "Bioluminescent deep-sea currents and rolling wave crests",
-      "texture": "assets/cloakcraft/textures/library/ocean_pulse.png",
-      "frameCount": 12,
-      "frameTimeMs": 105,
-      "tags": ["animated", "water", "blue", "glow", "elytra-ready"]
+      "id": "hero",
+      "name": "Hero",
+      "description": "Deep crimson battle cloak adorned with a bright golden hero crest",
+      "texture": "assets/cloakcraft/textures/library/Hero.png",
+      "frameCount": 1,
+      "frameTimeMs": 100,
+      "tags": ["hero", "crimson", "gold", "royal", "elytra-ready"]
     },
     {
-      "id": "cyber_matrix",
-      "name": "Cyber Matrix",
-      "description": "Cascading neon emerald code rain on carbon weave",
-      "texture": "assets/cloakcraft/textures/library/cyber_matrix.png",
-      "frameCount": 12,
-      "frameTimeMs": 85,
-      "tags": ["animated", "neon", "green", "tech", "elytra-ready"]
+      "id": "pounce_cape",
+      "name": "Pounce Cape",
+      "description": "Starry ruby cloak featuring a playful frosted-blue cat peeking out",
+      "texture": "assets/cloakcraft/textures/library/Pounce Cape.png",
+      "frameCount": 1,
+      "frameTimeMs": 100,
+      "tags": ["cat", "pounce", "red", "stars", "elytra-ready"]
     },
     {
-      "id": "solar_crown",
-      "name": "Solar Crown",
-      "description": "Regal royal-gold cloak with a sweeping radiant sheen",
-      "texture": "assets/cloakcraft/textures/library/solar_crown.png",
-      "frameCount": 12,
-      "frameTimeMs": 115,
-      "tags": ["animated", "gold", "royal", "crown", "elytra-ready"]
+      "id": "winter_wings",
+      "name": "Winter Wings",
+      "description": "Midnight cobalt cape lit by a glowing cyan winter spirit and falling stars",
+      "texture": "assets/cloakcraft/textures/library/Winter Wings.png",
+      "frameCount": 1,
+      "frameTimeMs": 100,
+      "tags": ["winter", "blue", "cyan", "glow", "elytra-ready"]
     },
     {
-      "id": "frost_shimmer",
-      "name": "Frost Shimmer",
-      "description": "Crystalline glacier cape with a sliding icy glint",
-      "texture": "assets/cloakcraft/textures/library/frost_shimmer.png",
-      "frameCount": 12,
-      "frameTimeMs": 110,
-      "tags": ["animated", "ice", "winter", "white", "elytra-ready"]
+      "id": "purple_heart",
+      "name": "Purple Heart",
+      "description": "Crisp snow-white cape featuring a bold violet heart and purple border",
+      "texture": "assets/cloakcraft/textures/library/purple heart cape.png",
+      "frameCount": 1,
+      "frameTimeMs": 100,
+      "tags": ["heart", "purple", "white", "violet", "elytra-ready"]
+    },
+    {
+      "id": "snow_golem",
+      "name": "Snow Golem",
+      "description": "Cheerful frosty Snow Golem face and coal buttons painted on icy blue cloth",
+      "texture": "assets/cloakcraft/textures/library/snow golem cape.png",
+      "frameCount": 1,
+      "frameTimeMs": 100,
+      "tags": ["snowman", "winter", "white", "ice", "elytra-ready"]
     }
   ]
 }

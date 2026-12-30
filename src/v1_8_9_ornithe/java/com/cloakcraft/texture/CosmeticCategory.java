@@ -4,7 +4,7 @@ import java.nio.file.Path;
 
 public enum CosmeticCategory {
     CAPE("capes", "My Capes"),
-    LIBRARY_CAPE("library", "Animated Library");
+    LIBRARY_CAPE("library", "Cape Library");
 
     private final String folderName;
     private final String label;

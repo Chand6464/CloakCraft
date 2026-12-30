@@ -7,7 +7,7 @@
   "screen.cloakcraft.skin_button": "Custom Capes...",
 
   "screen.cloakcraft.tab.capes": "My Capes",
-  "screen.cloakcraft.tab.library": "Animated Library",
+  "screen.cloakcraft.tab.library": "Cape Library",
   "screen.cloakcraft.tab.settings": "Settings",
 
   "screen.cloakcraft.action.upload": "+ Upload PNG / GIF",
@@ -51,5 +51,5 @@
   "screen.cloakcraft.toast.error_import": "Import failed: %s",
   "screen.cloakcraft.toast.confirm_delete": "Click x again to delete %s",
 
-  "modmenu.descriptionTranslation.cloakcraft": "Upload static and animated custom PNG/GIF capes on 1.8.9 with a live 3D wardrobe menu and built-in animated cape library."
+  "modmenu.descriptionTranslation.cloakcraft": "Upload static and animated custom PNG/GIF capes on 1.8.9 with a live 3D wardrobe menu and built-in cape library."
 }
