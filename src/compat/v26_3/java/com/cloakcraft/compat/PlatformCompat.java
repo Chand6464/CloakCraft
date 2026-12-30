@@ -1,5 +1,6 @@
 package com.cloakcraft.compat;
 
+import com.cloakcraft.texture.CloakDynamicTexture;
 import com.mojang.blaze3d.Blaze3D;
 import net.fabricmc.fabric.api.client.keymapping.v1.KeyMappingHelper;
 import net.fabricmc.loader.api.FabricLoader;
@@ -7,7 +8,9 @@ import net.minecraft.client.KeyMapping;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.client.player.LocalPlayer;
+import net.minecraft.client.renderer.texture.TextureManager;
 import net.minecraft.network.chat.Component;
+import net.minecraft.resources.Identifier;
 import net.minecraft.util.LightCoordsUtil;
 import org.jetbrains.annotations.Nullable;
 
@@ -47,6 +50,18 @@ public final class PlatformCompat {
 
     public static void setScreen(Minecraft client, @Nullable Screen screen) {
         client.gui.setScreen(screen);
+    }
+
+    public static void registerDynamicTexture(TextureManager textureManager, Identifier id, CloakDynamicTexture texture) {
+        textureManager.register(id, texture);
+    }
+
+    public static void releaseDynamicTexture(
+        TextureManager textureManager,
+        Identifier id,
+        @Nullable CloakDynamicTexture texture
+    ) {
+        textureManager.release(id);
     }
 
     public static String minecraftVersion() {

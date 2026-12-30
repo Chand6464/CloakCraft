@@ -6,7 +6,7 @@ import com.mojang.renderpearl.api.textures.FilterMode;
 import net.minecraft.client.renderer.texture.DynamicTexture;
 
 /**
- * {@link DynamicTexture} subclass for Minecraft 26.3+ where {@link FilterMode} and
+ * {@link DynamicTexture} subclass for Minecraft 26.3 where {@link FilterMode} and
  * {@code GpuSampler} moved to {@code com.mojang.renderpearl.api.textures}.
  */
 public final class CloakDynamicTexture extends DynamicTexture {

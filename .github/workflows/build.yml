@@ -1,4 +1,4 @@
-name: Build CloakCraft (Fabric & Ornithe 1.8.9, 1.21.11 - 26.3)
+name: Build CloakCraft (Fabric & Ornithe 1.8.9, 1.21.11 - 26.4.1)
 
 on:
   push:
@@ -25,13 +25,19 @@ jobs:
             gradle: '9.2.1'
           - target: '26.1'
             java: '25'
-            gradle: '9.8.2'
+            gradle: '9.9.0'
           - target: '26.2'
             java: '25'
-            gradle: '9.8.2'
+            gradle: '9.9.0'
           - target: '26.3'
             java: '25'
-            gradle: '9.8.2'
+            gradle: '9.9.0'
+          - target: '26.4'
+            java: '25'
+            gradle: '9.9.0'
+          - target: '26.4.1'
+            java: '25'
+            gradle: '9.9.0'
 
     steps:
       - name: Checkout repository

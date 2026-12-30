@@ -1,6 +1,7 @@
 package com.cloakcraft.texture;
 
 import com.cloakcraft.CloakCraftClient;
+import com.cloakcraft.compat.PlatformCompat;
 import com.cloakcraft.config.CloakCraftConfig;
 import com.google.gson.JsonArray;
 import com.google.gson.JsonElement;
@@ -495,7 +496,7 @@ public final class CosmeticTextureManager {
                 "dynamic/g" + gen + "/" + safeKey + "/f" + i
             );
             CloakDynamicTexture dynTex = new CloakDynamicTexture("cloakcraft_" + safeKey + "_f" + i, frameImg, smoothFiltering);
-            textureManager.register(texId, dynTex);
+            PlatformCompat.registerDynamicTexture(textureManager, texId, dynTex);
             ids.add(texId);
             textures.add(dynTex);
             // Two-arg constructor binds texturePath directly to our registered DynamicTexture Identifier
@@ -536,8 +537,11 @@ public final class CosmeticTextureManager {
         if (textureManager == null) {
             return;
         }
-        for (Identifier frameId : asset.frameIds()) {
-            textureManager.release(frameId);
+        List<Identifier> ids = asset.frameIds();
+        List<CloakDynamicTexture> textures = asset.textures();
+        for (int i = 0; i < ids.size(); i++) {
+            CloakDynamicTexture tex = i < textures.size() ? textures.get(i) : null;
+            PlatformCompat.releaseDynamicTexture(textureManager, ids.get(i), tex);
         }
     }
 

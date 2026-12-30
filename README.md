@@ -61,7 +61,7 @@ You can also expand the library by dropping your own animated strips or GIFs int
 
 ## Installation & Requirements
 
-### Modern Minecraft (`1.21.11` – `26.3`)
+### Modern Minecraft (`1.21.11` – `26.4.1`)
 1. Install **Fabric Loader** (`0.20.1` recommended).
 2. Download and install **[Fabric API](https://modrinth.com/mod/fabric-api)** *(required)* matching your Minecraft version.
 3. Optionally install **[Mod Menu](https://modrinth.com/mod/modmenu)** for quick title-screen access.
@@ -89,6 +89,8 @@ Choose the JAR matching your `1.8.9` mod loader *(both are cape-only since Minec
 | **26.1 – 26.1.2** | `cloakcraft-1.1.0+mc26.1.jar` | Fabric Loader `0.18.4+` + Fabric API | Java 25 |
 | **26.2** | `cloakcraft-1.1.0+mc26.2.jar` | Fabric Loader `0.19.3+` + Fabric API | Java 25 |
 | **26.3** | `cloakcraft-1.1.0+mc26.3.jar` | Fabric Loader `0.19.5+` + Fabric API | Java 25 |
+| **26.4** | `cloakcraft-1.1.0+mc26.4.jar` | Fabric Loader `0.20.0+` + Fabric API | Java 25 |
+| **26.4.1** | `cloakcraft-1.1.0+mc26.4.1.jar` | Fabric Loader `0.20.0+` + Fabric API | Java 25 |
 
 ---
 
@@ -115,7 +117,7 @@ Yes! Either adjust the **Anim Speed** slider in Settings or place a standard `<f
 <details>
 <summary><strong>Building from Source (Developers)</strong></summary>
 
-Source code is hosted on [GitHub](https://github.com/Chand6464/CloakCraft). Every push to `main` runs a GitHub Actions matrix that builds all six version JARs into the `cloakcraft-all-versions` artifact.
+Source code is hosted on [GitHub](https://github.com/Chand6464/CloakCraft). Every push to `main` runs a GitHub Actions matrix that builds all eight version JARs into the `cloakcraft-all-versions` artifact.
 
 ```bash
 # Minecraft 1.8.9 Legacy Fabric (JDK 21 compiling to Java 8 + Gradle 9.4.0)
@@ -127,10 +129,12 @@ gradle -Ptarget=1.8.9-ornithe build
 # Minecraft 1.21.11 (JDK 21 + Gradle 9.2.1)
 gradle build
 
-# Minecraft 26.1 – 26.3 (JDK 25 + Gradle 9.8.2)
+# Minecraft 26.1 – 26.4.1 (JDK 25 + Gradle 9.9.0)
 gradle -Ptarget=26.1 build
 gradle -Ptarget=26.2 build
 gradle -Ptarget=26.3 build
+gradle -Ptarget=26.4 build
+gradle -Ptarget=26.4.1 build
 ```
 
 </details>

@@ -15,7 +15,7 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
 /**
- * Main client entrypoint for CloakCraft (Fabric 1.21.11–26.3, client-side only).
+ * Main client entrypoint for CloakCraft (Fabric 1.21.11–26.4.1, client-side only).
  */
 public final class CloakCraftClient implements ClientModInitializer {
     public static final String MOD_ID = "cloakcraft";

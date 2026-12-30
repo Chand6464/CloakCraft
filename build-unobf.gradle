@@ -1,12 +1,12 @@
 plugins {
-    id 'net.fabricmc.fabric-loom' version '1.19.7'
+    id 'net.fabricmc.fabric-loom' version '1.20.2'
     id 'maven-publish'
 }
 
-def selectedTarget = (findProperty('target') ?: '26.3').toString()
+def selectedTarget = (findProperty('target') ?: '26.4.1').toString()
 def targetPropsFile = file("versions/${selectedTarget}.properties")
 if (!targetPropsFile.exists()) {
-    throw new GradleException("Unknown build target '${selectedTarget}'. Expected one of: 1.21.11, 26.1, 26.2, 26.3")
+    throw new GradleException("Unknown build target '${selectedTarget}'. Expected one of: 1.8.9, 1.8.9-ornithe, 1.21.11, 26.1, 26.2, 26.3, 26.4, 26.4.1")
 }
 def targetProps = new Properties()
 targetPropsFile.withInputStream { targetProps.load(it) }
